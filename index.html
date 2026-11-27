@@ -1986,7 +1986,7 @@
       }
 
       function activateBatSignal() {
-        if (!state.introActive || BIRTHDAY_TARGET - Date.now() > 0) return;
+        if (!state.introActive) return;
         state.introActive = false;
 
         SoundEngine.playPowerUp();
