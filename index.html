@@ -549,10 +549,10 @@
             <button
               type="button"
               id="autoPlayBtn"
-              class="btn-bat-pill min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full font-mono text-[11px] sm:text-xs font-semibold cursor-pointer"
+              class="btn-bat-pill active-pill min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full font-mono text-[11px] sm:text-xs font-semibold cursor-pointer"
             >
-              <span id="autoPlayDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
-              <span id="autoPlayLabel">Auto-Play: OFF</span>
+              <span id="autoPlayDot" class="w-2 h-2 rounded-full bg-goldBright animate-pulse"></span>
+              <span id="autoPlayLabel">Auto-Play: ON</span>
             </button>
 
             <button
@@ -1124,7 +1124,7 @@
         isTabHidden: document.hidden,
         activePhotoIndex: 0,
         showingOriginal: false,
-        autoPlayEnabled: false,
+        autoPlayEnabled: true,
         autoPlayTimer: null,
         midnightTriggered: false,
 
