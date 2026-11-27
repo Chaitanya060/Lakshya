@@ -2006,9 +2006,7 @@
       /* ======================================================================
        * 7. SCENE 2: LIVE MIDNIGHT COUNTDOWN (28 NOV 2026 00:00:00 LOCAL)
        * ====================================================================== */
-      // MAIN CODE (commented out for 2-minute test — uncomment for real midnight unlock):
-      // const BIRTHDAY_TARGET = new Date(2026, 10, 28, 0, 0, 0).getTime(); // Month 10 = November
-      const BIRTHDAY_TARGET = Date.now() + 2 * 60 * 1000; // TEST: 2-minute timer from page load
+      const BIRTHDAY_TARGET = new Date(2026, 10, 28, 0, 0, 0).getTime(); // Month 10 = November
 
       // Intro countdown refs (nullable if the DOM nodes aren't present)
       const introCdDays = document.getElementById('introCdDays');
