@@ -352,6 +352,93 @@
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    /* ============================================================
+       SCENE 1: GOTHAM HUD & BAT-SIGNAL REPLICA STYLES
+       ============================================================ */
+    #introScene.intro-gotham-bg {
+      background:
+        radial-gradient(ellipse 75% 55% at 24% 18%, rgba(245, 200, 66, 0.14) 0%, rgba(217, 119, 6, 0.04) 38%, transparent 70%),
+        radial-gradient(ellipse 80% 50% at 50% 52%, rgba(245, 200, 66, 0.09) 0%, transparent 65%),
+        linear-gradient(180deg, #040508 0%, #090c13 48%, #05070b 100%);
+    }
+
+    /* Animated diagonal rain overlay */
+    .intro-rain {
+      background-image: repeating-linear-gradient(
+        104deg,
+        transparent 0px,
+        transparent 22px,
+        rgba(226, 232, 240, 0.035) 22px,
+        rgba(226, 232, 240, 0.035) 23px
+      );
+      background-size: 160px 160px;
+      animation: introRainFall 1.15s linear infinite;
+    }
+    @keyframes introRainFall {
+      0%   { background-position: 0 0; }
+      100% { background-position: -48px 160px; }
+    }
+
+    /* Subtle HUD scanlines inside Batcomputer terminal */
+    .hud-scanlines {
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(245, 200, 66, 0.03) 0px,
+        rgba(245, 200, 66, 0.03) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    }
+
+    /* Chamfered Octagonal Terminal Container */
+    .hud-terminal-panel {
+      position: relative;
+      background: linear-gradient(180deg, rgba(10, 13, 20, 0.88) 0%, rgba(5, 7, 11, 0.94) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0% calc(100% - 16px), 0% 16px);
+    }
+
+    /* Top-Right Wayne Enterprises Chamfered Badge */
+    .hud-wayne-badge {
+      background: linear-gradient(135deg, rgba(14, 18, 28, 0.9) 0%, rgba(6, 8, 13, 0.95) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      clip-path: polygon(12px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 12px);
+    }
+
+    /* Hexagonal Double-Bordered Gold CTA Button */
+    .btn-bat-hex-wrap {
+      position: relative;
+      display: inline-flex;
+      padding: 4px;
+      clip-path: polygon(20px 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 20px 100%, 0% 50%);
+      background: linear-gradient(90deg, rgba(245, 200, 66, 0.35), rgba(254, 240, 138, 0.95), rgba(245, 200, 66, 0.35));
+      filter: drop-shadow(0 0 18px rgba(245, 200, 66, 0.48));
+      transition: transform 0.2s var(--ease-out-soft), filter 0.25s var(--ease-out-soft);
+    }
+    .btn-bat-hex-wrap:hover {
+      transform: translateY(-1px) scale(1.015);
+      filter: drop-shadow(0 0 28px rgba(245, 200, 66, 0.75));
+    }
+    .btn-bat-hex-wrap:active {
+      transform: scale(0.975);
+    }
+    .btn-bat-hex-inner {
+      width: 100%;
+      min-height: 50px;
+      padding: 0.75rem 1.9rem;
+      clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
+      background: linear-gradient(180deg, #fef08a 0%, #f5c842 42%, #d99b18 88%, #b47409 100%);
+      color: #08090c;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.65), inset 0 -2px 4px rgba(120, 65, 0, 0.45);
+    }
+
+    /* Wet rooftop golden puddle reflection */
+    .rooftop-reflection {
+      background: radial-gradient(ellipse 45% 90% at 48% 55%, rgba(245, 200, 66, 0.32) 0%, rgba(217, 119, 6, 0.12) 45%, transparent 75%);
+    }
+
     /* Honor reduced-motion universally */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -398,21 +485,198 @@
     <span id="soundLabel">Sound On</span>
   </button>
 
-  <!-- ==================== SCENE 1: CINEMATIC OPENING ==================== -->
+  <!-- ==================== SCENE 1: CINEMATIC OPENING (PURE-CODE GOTHAM HUD) ==================== -->
   <section
     id="introScene"
-    class="fixed inset-0 z-30 flex flex-col items-end justify-end px-5 pb-10 pt-16 intro-sky"
+    class="fixed inset-0 z-30 flex flex-col items-center justify-center px-4 py-10 overflow-hidden intro-gotham-bg"
     aria-label="Cinematic Opening"
   >
-    <div class="w-full max-w-md flex flex-col items-center text-center gap-6 sm:gap-7">
+    <!-- Pure-Code Gotham Cityscape, Bat-Signal Beam, Batman & Gargoyle SVG Backdrop -->
+    <svg
+      class="absolute inset-0 w-full h-full pointer-events-none select-none"
+      viewBox="0 0 1200 1200"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="beamGrad" x1="50%" y1="55%" x2="22%" y2="14%">
+          <stop offset="0%" stop-color="#f5c842" stop-opacity="0.48" />
+          <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#fef08a" stop-opacity="0.06" />
+        </linearGradient>
+        <radialGradient id="signalSkyGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fef08a" stop-opacity="0.92" />
+          <stop offset="45%" stop-color="#f5c842" stop-opacity="0.58" />
+          <stop offset="78%" stop-color="#d97706" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#040507" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="skylineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#111622" />
+          <stop offset="100%" stop-color="#040508" />
+        </linearGradient>
+        <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85" />
+          <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#040507" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="fogGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#040507" stop-opacity="0" />
+        </radialGradient>
+        <filter id="softBlur">
+          <feGaussianBlur stdDeviation="8" />
+        </filter>
+        <filter id="beamBlur">
+          <feGaussianBlur stdDeviation="14" />
+        </filter>
+      </defs>
 
-      <!-- Glowing Golden Bat-Signal Crest -->
-      <div class="relative flex items-center justify-center">
-        <div class="signal-halo absolute w-60 h-36 sm:w-72 sm:h-44 rounded-full pointer-events-none"></div>
-        <div class="relative px-7 py-4 sm:px-9 sm:py-5 rounded-full bg-gotham/90 border border-gold/50 shadow-[0_0_40px_rgba(245,200,66,0.3)]">
+      <!-- Volumetric Bat-Signal Searchlight Beam (Projecting Top-Left) -->
+      <polygon points="565,500 620,470 390,140 165,245" fill="url(#beamGrad)" filter="url(#beamBlur)" />
+      <!-- Cloud-projected Bat-Signal Disc -->
+      <g transform="translate(285, 200) rotate(-18)">
+        <ellipse cx="0" cy="0" rx="145" ry="96" fill="url(#signalSkyGlow)" filter="url(#softBlur)" />
+        <ellipse cx="0" cy="0" rx="112" ry="72" fill="#f5c842" fill-opacity="0.28" />
+        <path
+          d="M0 36 C-5 24 -13 18 -22 18 C-28 18 -34 22 -39 27 C-39 18 -46 11 -55 11 C-63 11 -71 16 -76 21 C-72 2 -56 -13 -34 -16 C-38 -9 -37 -1 -30 3 C-25 6 -18 4 -15 -2 C-12 -6 -11 -12 -9 -17 L-5 -7 L0 -8 L5 -7 L9 -17 C11 -12 12 -6 15 -2 C18 4 25 6 30 3 C37 -1 38 -9 34 -16 C56 -13 72 2 76 21 C71 16 63 11 55 11 C46 11 39 18 39 27 C34 22 28 18 22 18 C13 18 5 24 0 36 Z"
+          fill="#090b10"
+          fill-opacity="0.88"
+        />
+      </g>
+
+      <!-- Distant Gotham Skyline (Left & Center) -->
+      <g fill="url(#skylineGrad)">
+        <rect x="0" y="540" width="90" height="460" />
+        <rect x="75" y="450" width="75" height="550" />
+        <polygon points="112,385 118,450 106,450" />
+        <rect x="140" y="490" width="95" height="510" />
+        <rect x="225" y="420" width="85" height="580" />
+        <rect x="300" y="510" width="110" height="490" />
+        <rect x="400" y="470" width="90" height="530" />
+        <rect x="520" y="490" width="85" height="510" />
+        <rect x="600" y="410" width="95" height="590" />
+        <rect x="690" y="460" width="80" height="540" />
+        <!-- Iconic Tall Art-Deco Gotham Spire (Right-Center) -->
+        <rect x="815" y="340" width="96" height="660" />
+        <rect x="831" y="280" width="64" height="65" />
+        <rect x="845" y="235" width="36" height="50" />
+        <polygon points="863,165 872,235 854,235" />
+        <rect x="920" y="385" width="90" height="615" />
+        <rect x="1005" y="430" width="105" height="570" />
+        <rect x="1095" y="370" width="105" height="630" />
+      </g>
+
+      <!-- Lit Skyscraper Windows (Warm Amber & Cool City Lights) -->
+      <g fill="#f5c842" fill-opacity="0.65">
+        <rect x="95" y="475" width="6" height="10" /><rect x="110" y="475" width="6" height="10" />
+        <rect x="95" y="495" width="6" height="10" /><rect x="125" y="515" width="6" height="10" />
+        <rect x="165" y="515" width="5" height="9" /><rect x="180" y="535" width="5" height="9" />
+        <rect x="245" y="445" width="5" height="9" /><rect x="260" y="445" width="5" height="9" />
+        <rect x="245" y="465" width="5" height="9" /><rect x="275" y="485" width="5" height="9" />
+        <rect x="842" y="358" width="5" height="9" /><rect x="858" y="358" width="5" height="9" />
+        <rect x="874" y="358" width="5" height="9" /><rect x="842" y="382" width="5" height="9" />
+        <rect x="874" y="382" width="5" height="9" /><rect x="858" y="406" width="5" height="9" />
+        <rect x="842" y="430" width="5" height="9" /><rect x="874" y="430" width="5" height="9" />
+        <rect x="1030" y="455" width="5" height="8" /><rect x="1048" y="472" width="5" height="8" />
+        <rect x="1125" y="395" width="5" height="9" /><rect x="1142" y="415" width="5" height="9" />
+      </g>
+
+      <!-- Atmospheric Mist Bands -->
+      <ellipse cx="320" cy="860" rx="440" ry="110" fill="url(#fogGrad)" />
+      <ellipse cx="890" cy="880" rx="460" ry="120" fill="url(#fogGrad)" />
+
+      <!-- Batman Standing on Gothic Rooftop Edge (Right-Center) -->
+      <g transform="translate(885, 395)">
+        <!-- Stepped Rooftop Pedestal -->
+        <rect x="20" y="210" width="295" height="340" fill="#06080d" />
+        <rect x="0" y="198" width="210" height="22" fill="#090c13" stroke="#f59e0b" stroke-opacity="0.22" stroke-width="1" />
+        <!-- Batman Silhouette + Billowing Cape -->
+        <path
+          d="M112 22 L117 6 L121 19 L129 19 L133 6 L137 22 C142 28 143 37 139 44 L154 53 C172 62 190 66 206 66 L192 78 C215 95 236 125 256 164 L224 162 L212 184 L182 174 L165 198 L138 188 L128 200 L114 200 L108 152 L98 200 L84 200 L92 122 L84 90 C84 68 95 52 108 46 C105 37 106 28 112 22 Z"
+          fill="#040507"
+          stroke="url(#goldRim)"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        />
+      </g>
+
+      <!-- Bottom-Right Distant Lit Tower -->
+      <g transform="translate(1035, 920)">
+        <rect x="0" y="45" width="66" height="235" fill="#07090e" />
+        <polygon points="33,0 56,45 10,45" fill="#090c14" />
+        <rect x="16" y="65" width="6" height="10" fill="#f5c842" fill-opacity="0.7" />
+        <rect x="30" y="65" width="6" height="10" fill="#f5c842" fill-opacity="0.5" />
+        <rect x="44" y="85" width="6" height="10" fill="#f5c842" fill-opacity="0.75" />
+        <rect x="16" y="105" width="6" height="10" fill="#f5c842" fill-opacity="0.55" />
+      </g>
+
+      <!-- Gothic Gargoyle on Bottom-Left Rooftop Pedestal -->
+      <g transform="translate(-10, 795)">
+        <rect x="0" y="165" width="165" height="240" fill="#05070b" stroke="#f59e0b" stroke-opacity="0.24" stroke-width="1.2" />
+        <rect x="12" y="148" width="142" height="20" fill="#080b11" />
+        <!-- Gargoyle Silhouette with Warm Gold Rim-Light -->
+        <path
+          d="M42 148 L36 112 L18 82 L46 92 L64 62 L84 48 L96 30 L112 44 L142 46 L160 56 L146 66 L154 74 L132 76 L118 86 L124 114 L138 148 L112 148 L104 122 L84 148 Z"
+          fill="#06080d"
+          stroke="url(#goldRim)"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+        />
+      </g>
+
+      <!-- Wet Foreground Rooftop Parapet -->
+      <rect x="0" y="1095" width="1200" height="105" fill="#030406" />
+      <line x1="0" y1="1095" x2="1200" y2="1095" stroke="#f5c842" stroke-opacity="0.22" stroke-width="1.5" />
+    </svg>
+
+    <!-- Diagonal Rain & Wet Rooftop Reflection Layers -->
+    <div class="absolute inset-0 pointer-events-none intro-rain opacity-80" aria-hidden="true"></div>
+    <div class="absolute bottom-0 inset-x-0 h-28 pointer-events-none rooftop-reflection" aria-hidden="true"></div>
+
+    <!-- Outer Golden HUD Perimeter Frame & Corner Brackets -->
+    <div class="absolute inset-2.5 sm:inset-5 pointer-events-none border border-gold/25" aria-hidden="true">
+      <span class="absolute -top-px -left-px w-6 h-6 border-t-2 border-l-2 border-goldBright/85"></span>
+      <span class="absolute -top-px -right-px w-6 h-6 border-t-2 border-r-2 border-goldBright/85"></span>
+      <span class="absolute -bottom-px -left-px w-6 h-6 border-b-2 border-l-2 border-goldBright/85"></span>
+      <span class="absolute -bottom-px -right-px w-6 h-6 border-b-2 border-r-2 border-goldBright/85"></span>
+      <!-- Right-side HUD telemetry tick bar -->
+      <div class="hidden sm:flex flex-col gap-1.5 absolute right-2 top-1/3 opacity-60">
+        <span class="w-1 h-5 bg-goldBright/70"></span>
+        <span class="w-1 h-2 bg-gold/50"></span>
+        <span class="w-1 h-8 bg-goldBright/60"></span>
+        <span class="w-1 h-2 bg-gold/50"></span>
+      </div>
+    </div>
+
+    <!-- Top-Right: WAYNE ENTERPRISES // ONLINE HUD Badge -->
+    <div class="absolute top-5 right-5 sm:top-8 sm:right-8 z-20 pointer-events-none">
+      <div class="hud-wayne-badge border border-gold/45 px-3.5 py-2 sm:px-4 sm:py-2.5 flex items-center gap-3 shadow-[0_0_24px_rgba(245,200,66,0.16)]">
+        <!-- Geometric Winged 'W' Crest -->
+        <svg viewBox="0 0 48 28" class="w-7 h-4 sm:w-8 sm:h-5 text-goldBright shrink-0 drop-shadow-[0_0_8px_rgba(245,200,66,0.75)]" fill="currentColor" aria-hidden="true">
+          <path d="M2 4 L14 4 L19 16 L24 6 L29 16 L34 4 L46 4 L38 12 L34 12 L29 25 L24 15 L19 25 L14 12 L10 12 Z" />
+        </svg>
+        <div class="text-left leading-tight">
+          <p class="font-mono text-[9px] sm:text-[10px] tracking-[0.22em] text-slate-200 uppercase">WAYNE ENTERPRISES</p>
+          <p class="font-mono text-[9px] sm:text-[10px] tracking-[0.2em] text-goldBright uppercase flex items-center gap-1.5 mt-0.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-goldBright animate-pulse"></span>
+            <span>ONLINE</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centerpiece Stack: Bat-Signal Oval + Chamfered Terminal + Hex CTA -->
+    <div class="relative z-10 w-full max-w-[560px] flex flex-col items-center text-center">
+
+      <!-- 1. Glowing Golden Oval Bat-Signal Crest (Sits directly above Terminal) -->
+      <div class="relative flex items-center justify-center mb-[-14px] sm:mb-[-18px] z-20">
+        <div class="signal-halo absolute w-64 h-40 sm:w-80 sm:h-48 rounded-full pointer-events-none"></div>
+        <!-- Radial Starburst Flare behind crest -->
+        <div class="absolute w-44 h-44 rounded-full bg-[radial-gradient(circle,rgba(254,240,138,0.42)_0%,rgba(245,200,66,0.14)_42%,transparent_72%)] pointer-events-none"></div>
+        <div class="relative px-8 py-4 sm:px-11 sm:py-5 rounded-full bg-[#050609]/95 border-2 border-goldBright/85 shadow-[0_0_38px_rgba(245,200,66,0.55),inset_0_0_22px_rgba(245,200,66,0.2)]">
           <svg
             viewBox="0 0 240 100"
-            class="w-28 h-12 sm:w-36 sm:h-16 text-goldBright drop-shadow-[0_0_18px_rgba(245,200,66,0.9)]"
+            class="w-32 h-14 sm:w-40 sm:h-16 text-goldBright drop-shadow-[0_0_16px_rgba(245,200,66,0.95)]"
             fill="currentColor"
             aria-label="Golden Bat-Signal"
           >
@@ -421,39 +685,60 @@
         </div>
       </div>
 
-      <!-- Batcomputer Terminal Handshake -->
-      <div class="w-full rounded-2xl bat-surface px-5 py-5 text-left font-mono text-xs sm:text-sm">
-        <div class="flex items-center justify-between border-b border-batBorder pb-2.5 mb-3 text-[10px] tracking-[0.22em] text-slate-400">
-          <span>BATCOMPUTER // UPLINK_09</span>
-          <span class="text-goldBright">28.11.2026</span>
+      <!-- 2. Chamfered Batcomputer Terminal Handshake -->
+      <div class="relative w-full">
+        <div class="hud-terminal-panel hud-scanlines w-full px-5 pt-7 pb-6 sm:px-8 sm:pt-8 sm:pb-7 text-left font-mono text-xs sm:text-sm shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+          <div class="flex items-center justify-between border-b border-gold/30 pb-2.5 mb-4 text-[10px] sm:text-xs tracking-[0.22em] text-slate-300">
+            <span>BATCOMPUTER // UPLINK_09</span>
+            <span class="text-goldBright font-semibold">28.11.2026</span>
+          </div>
+          <div id="introTerminalLines" class="min-h-[108px] space-y-2.5 tracking-wider text-goldBright/95"></div>
         </div>
-        <div id="introTerminalLines" class="min-h-[104px] space-y-2 tracking-wider text-goldBright/95"></div>
+        <!-- Crisp Chamfered Golden Border SVG Overlay -->
+        <svg
+          class="absolute inset-0 w-full h-full pointer-events-none drop-shadow-[0_0_10px_rgba(245,200,66,0.45)]"
+          viewBox="0 0 560 230"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <polygon
+            points="16,1 544,1 559,16 559,214 544,229 16,229 1,214 1,16"
+            fill="none"
+            stroke="#f5c842"
+            stroke-opacity="0.72"
+            stroke-width="1.5"
+          />
+          <!-- Bright Corner Accent Strokes -->
+          <polyline points="1,34 1,16 16,1 38,1" fill="none" stroke="#fef08a" stroke-width="2.5" />
+          <polyline points="522,1 544,1 559,16 559,34" fill="none" stroke="#fef08a" stroke-width="2.5" />
+          <polyline points="1,196 1,214 16,229 38,229" fill="none" stroke="#fef08a" stroke-width="2.5" />
+          <polyline points="522,229 544,229 559,214 559,196" fill="none" stroke="#fef08a" stroke-width="2.5" />
+        </svg>
       </div>
 
-      <!-- Birthday Protocol Countdown (gates the Activate button until midnight 28.11.2026) -->
-      <div id="introCountdownWrap" class="w-full flex flex-col items-center gap-3">
+      <!-- 3. Birthday Protocol Countdown (gates the Activate button until midnight 28.11.2026) -->
+      <div id="introCountdownWrap" class="w-full max-w-md flex flex-col items-center gap-3 mt-5">
         <p class="font-mono text-[10px] sm:text-xs tracking-[0.26em] text-amberWarm uppercase">
           BIRTHDAY PROTOCOL // STANDING BY
         </p>
         <div class="w-full grid grid-cols-4 gap-2 sm:gap-3">
-          <div class="rounded-xl bat-surface border border-gold/30 px-2 py-3 text-center">
-            <div id="introCdDays" class="font-display text-xl sm:text-2xl font-black text-goldBright tabular-nums">00</div>
+          <div class="rounded-xl bat-surface border border-gold/30 px-2 py-2.5 text-center">
+            <div id="introCdDays" class="font-display text-lg sm:text-2xl font-black text-goldBright tabular-nums">00</div>
             <div class="font-mono text-[9px] tracking-[0.22em] text-slate-400 mt-0.5">DAYS</div>
           </div>
-          <div class="rounded-xl bat-surface border border-gold/30 px-2 py-3 text-center">
-            <div id="introCdHours" class="font-display text-xl sm:text-2xl font-black text-goldBright tabular-nums">00</div>
+          <div class="rounded-xl bat-surface border border-gold/30 px-2 py-2.5 text-center">
+            <div id="introCdHours" class="font-display text-lg sm:text-2xl font-black text-goldBright tabular-nums">00</div>
             <div class="font-mono text-[9px] tracking-[0.22em] text-slate-400 mt-0.5">HOURS</div>
           </div>
-          <div class="rounded-xl bat-surface border border-gold/30 px-2 py-3 text-center">
-            <div id="introCdMins" class="font-display text-xl sm:text-2xl font-black text-goldBright tabular-nums">00</div>
+          <div class="rounded-xl bat-surface border border-gold/30 px-2 py-2.5 text-center">
+            <div id="introCdMins" class="font-display text-lg sm:text-2xl font-black text-goldBright tabular-nums">00</div>
             <div class="font-mono text-[9px] tracking-[0.22em] text-slate-400 mt-0.5">MINS</div>
           </div>
-          <div class="rounded-xl bat-surface border border-gold/30 px-2 py-3 text-center">
-            <div id="introCdSecs" class="font-display text-xl sm:text-2xl font-black text-goldBright tabular-nums">00</div>
+          <div class="rounded-xl bat-surface border border-gold/30 px-2 py-2.5 text-center">
+            <div id="introCdSecs" class="font-display text-lg sm:text-2xl font-black text-goldBright tabular-nums">00</div>
             <div class="font-mono text-[9px] tracking-[0.22em] text-slate-400 mt-0.5">SECS</div>
           </div>
         </div>
-        <!-- Animated signal-progress ring: visually fills the wait with movement -->
         <div class="intro-signal-pulse" aria-hidden="true">
           <span></span><span></span><span></span>
         </div>
@@ -462,21 +747,33 @@
         </p>
       </div>
 
-      <!-- Activate Button (hidden until the countdown reaches zero) -->
-      <div id="introCtaWrap" class="opacity-0 translate-y-3 transition-all duration-700 w-full sm:w-auto hidden">
-        <button
-          type="button"
-          id="activateSignalBtn"
-          class="btn-bat-gold w-full sm:w-auto min-h-[52px] inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-display font-extrabold text-xs sm:text-sm tracking-[0.16em] uppercase cursor-pointer"
-        >
-          <span>ACTIVATE THE BAT-SIGNAL</span>
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-          </svg>
-        </button>
+      <!-- 4. Hexagonal Metallic Gold CTA Button (hidden until countdown reaches zero) -->
+      <div id="introCtaWrap" class="transition-all duration-700 w-full sm:w-auto mt-6 relative">
+        <!-- Golden bloom connecting terminal & CTA -->
+        <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-56 h-12 bg-[radial-gradient(ellipse,rgba(254,240,138,0.45)_0%,transparent_70%)] pointer-events-none"></div>
+        <div class="btn-bat-hex-wrap w-full sm:w-auto">
+          <button
+            type="button"
+            id="activateSignalBtn"
+            class="btn-bat-hex-inner inline-flex items-center justify-center gap-3 sm:gap-4 font-display font-extrabold text-xs sm:text-sm tracking-[0.15em] uppercase cursor-pointer"
+          >
+            <svg viewBox="0 0 240 100" class="w-7 h-3.5 shrink-0 text-[#08090c]" fill="currentColor" aria-hidden="true">
+              <path d="M120 92 C114 74 102 64 88 64 C78 64 68 70 60 77 C60 63 50 53 36 53 C24 53 12 60 4 68 C10 40 34 18 68 13 C62 24 64 36 74 42 C82 46 92 43 97 35 C101 28 103 19 105 12 L111 27 L120 25 L129 27 L135 12 C137 19 139 28 143 35 C148 43 158 46 166 42 C176 36 178 24 172 13 C206 18 230 40 236 68 C228 60 216 53 204 53 C190 53 180 63 180 77 C172 70 162 64 152 64 C138 64 126 74 120 92 Z" />
+            </svg>
+            <span>ACTIVATE THE BAT-SIGNAL</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
       </div>
 
     </div>
+
+    <!-- Bottom Centered: G O T H A M   C I T Y -->
+    <p class="absolute bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 z-10 pointer-events-none font-mono text-[10px] sm:text-xs tracking-[0.5em] text-goldBright/80 uppercase whitespace-nowrap">
+      GOTHAM CITY
+    </p>
   </section>
 
   <!-- ==================== MAIN CINEMATIC EXPERIENCE ==================== -->
