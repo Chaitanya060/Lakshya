@@ -1541,6 +1541,7 @@
       let skylineBuildings = [];
       let rainDrops = [];
       let mistClouds = [];
+      let floatingEmbers = [];
       const BAT_PATH = new Path2D(
         'M120 92 C114 74 102 64 88 64 C78 64 68 70 60 77 C60 63 50 53 36 53 C24 53 12 60 4 68 C10 40 34 18 68 13 C62 24 64 36 74 42 C82 46 92 43 97 35 C101 28 103 19 105 12 L111 27 L120 25 L129 27 L135 12 C137 19 139 28 143 35 C148 43 158 46 166 42 C176 36 178 24 172 13 C206 18 230 40 236 68 C228 60 216 53 204 53 C190 53 180 63 180 77 C172 70 162 64 152 64 C138 64 126 74 120 92 Z'
       );
@@ -1587,13 +1588,27 @@
           alpha: 0.08 + Math.random() * 0.14,
         }));
 
-        // Drifting Mist Bands
-        mistClouds = Array.from({ length: 4 }, (_, idx) => ({
-          x: (w / 4) * idx,
-          y: h * (0.2 + idx * 0.17),
-          rx: 180 + Math.random() * 140,
-          ry: 45 + Math.random() * 35,
-          vx: 0.14 + Math.random() * 0.18,
+        // Drifting Mist Bands — more layers, visibly faster so the sky feels alive
+        mistClouds = Array.from({ length: 7 }, (_, idx) => ({
+          x: (w / 7) * idx,
+          y: h * (0.08 + idx * 0.12),
+          rx: 220 + Math.random() * 180,
+          ry: 55 + Math.random() * 45,
+          vx: 0.45 + Math.random() * 0.55,
+        }));
+
+        // Floating gold embers that drift upward — the always-on-motion layer
+        const emberCount = w < 640 ? 42 : 70;
+        floatingEmbers = Array.from({ length: emberCount }, () => ({
+          x: Math.random() * w,
+          y: h + Math.random() * h,                  // start spread across + below viewport
+          vy: -(0.25 + Math.random() * 0.75),        // drifts up slowly
+          swayAmp: 12 + Math.random() * 28,          // horizontal sway amplitude
+          swaySpeed: 0.0006 + Math.random() * 0.0014,
+          swayPhase: Math.random() * Math.PI * 2,
+          size: 0.9 + Math.random() * 2.1,
+          alpha: 0.25 + Math.random() * 0.55,
+          twinkle: Math.random() * Math.PI * 2,
         }));
       }
 
@@ -1712,6 +1727,28 @@
             ctx.fillRect(b.x + win.rx, topY + win.ry, 3.5, 5);
           }
         }
+
+        // Floating golden embers — the always-on motion layer that makes the sky feel alive
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < floatingEmbers.length; i++) {
+          const e = floatingEmbers[i];
+          e.y += e.vy;
+          const sx = e.x + Math.sin(now * e.swaySpeed + e.swayPhase) * e.swayAmp;
+          if (e.y < -20) {
+            e.y = h + 10;
+            e.x = Math.random() * w;
+          }
+          const flicker = 0.65 + Math.sin(now * 0.004 + e.twinkle) * 0.35;
+          ctx.globalAlpha = e.alpha * flicker;
+          ctx.fillStyle = '#f5c842';
+          ctx.shadowColor = '#fde68a';
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(sx, e.y, e.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
       }
 
       /* ======================================================================
