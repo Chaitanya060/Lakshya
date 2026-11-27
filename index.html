@@ -501,7 +501,7 @@
 
     .dossier-center { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 12px 0 10px; }
     .dossier-sigil {
-      position: relative; width: 44px; height: 44px;
+      position: relative; width: 54px; height: 54px;
       display: flex; align-items: center; justify-content: center;
     }
     .dossier-sigil .ring {
@@ -511,11 +511,13 @@
     }
     .dossier-sigil .ring.r2 { animation-delay: .85s; }
     .dossier-sigil .ring.r3 { animation-delay: 1.7s; }
-    .dossier-sigil .core {
-      width: 14px; height: 14px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff4b8, #f5c842 55%, #a67c00);
-      box-shadow: 0 0 18px rgba(245,200,66,0.9), inset 0 0 4px rgba(255,244,184,0.6);
-      animation: dossierSpin 7s linear infinite;
+    .dossier-sigil .core-bat {
+      position: relative;
+      z-index: 1;
+      width: 34px;
+      height: 16px;
+      color: #f5c842;
+      filter: drop-shadow(0 0 12px rgba(245, 200, 66, 0.92));
     }
     @keyframes dossierRing {
       0% { opacity: 0.9; transform: scale(0.35); }
@@ -975,7 +977,9 @@
               <span class="ring r1"></span>
               <span class="ring r2"></span>
               <span class="ring r3"></span>
-              <span class="core"></span>
+              <svg viewBox="0 0 240 100" class="core-bat" fill="currentColor" aria-hidden="true">
+                <path d="M120 92 C114 74 102 64 88 64 C78 64 68 70 60 77 C60 63 50 53 36 53 C24 53 12 60 4 68 C10 40 34 18 68 13 C62 24 64 36 74 42 C82 46 92 43 97 35 C101 28 103 19 105 12 L111 27 L120 25 L129 27 L135 12 C137 19 139 28 143 35 C148 43 158 46 166 42 C176 36 178 24 172 13 C206 18 230 40 236 68 C228 60 216 53 204 53 C190 53 180 63 180 77 C172 70 162 64 152 64 C138 64 126 74 120 92 Z" />
+              </svg>
             </div>
             <p class="dossier-kicker">SUBJECT IDENTIFIED</p>
             <h1 class="dossier-name"><span>LAKSHYA</span></h1>
