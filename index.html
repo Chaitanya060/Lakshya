@@ -307,6 +307,51 @@
       50% { opacity: 0.95; transform: scale(1.06); }
     }
 
+    /* Intro: expanding gold signal rings while the user waits for the countdown */
+    .intro-signal-pulse {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .intro-signal-pulse span {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(245, 200, 66, 0.55);
+      opacity: 0;
+      transform: scale(0.4);
+      animation: introPulseRing 2.4s cubic-bezier(.17,.67,.3,1) infinite;
+    }
+    .intro-signal-pulse span:nth-child(2) { animation-delay: 0.8s; }
+    .intro-signal-pulse span:nth-child(3) { animation-delay: 1.6s; }
+    .intro-signal-pulse::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #f5c842;
+      box-shadow: 0 0 14px rgba(245, 200, 66, 0.9);
+    }
+    @keyframes introPulseRing {
+      0%   { opacity: 0.9; transform: scale(0.4); border-width: 2px; }
+      100% { opacity: 0; transform: scale(2.6); border-width: 0.5px; }
+    }
+    /* When countdown hits zero, the Activate button eases in */
+    #introCtaWrap.reveal-ready {
+      animation: introCtaIn 900ms cubic-bezier(.2,.9,.3,1) both;
+    }
+    @keyframes introCtaIn {
+      0%   { opacity: 0; transform: translateY(14px) scale(0.92); }
+      60%  { opacity: 1; transform: translateY(0) scale(1.04); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     /* Honor reduced-motion universally */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -385,8 +430,40 @@
         <div id="introTerminalLines" class="min-h-[104px] space-y-2 tracking-wider text-goldBright/95"></div>
       </div>
 
-      <!-- Activate Button -->
-      <div id="introCtaWrap" class="opacity-0 translate-y-3 transition-all duration-700 w-full sm:w-auto">
+      <!-- Birthday Protocol Countdown (gates the Activate button until midnight 28.11.2026) -->
+      <div id="introCountdownWrap" class="w-full flex flex-col items-center gap-3">
+        <p class="font-mono text-[10px] sm:text-xs tracking-[0.26em] text-amberWarm uppercase">
+          BIRTHDAY PROTOCOL // STANDING BY
+        </p>
+        <div class="w-full grid grid-cols-4 gap-2 sm:gap-3">
+          <div class="rounded-xl bat-surface border border-gold/30 px-2 py-3 text-center">
+            <div id="introCdDays" class="font-display text-xl sm:text-2xl font-black text-goldBright tabular-nums">00</div>
+            <div class="font-mono text-[9px] tracking-[0.22em] text-slate-400 mt-0.5">DAYS</div>
+          </div>
+          <div class="rounded-xl bat-surface border border-gold/30 px-2 py-3 text-center">
+            <div id="introCdHours" class="font-display text-xl sm:text-2xl font-black text-goldBright tabular-nums">00</div>
+            <div class="font-mono text-[9px] tracking-[0.22em] text-slate-400 mt-0.5">HOURS</div>
+          </div>
+          <div class="rounded-xl bat-surface border border-gold/30 px-2 py-3 text-center">
+            <div id="introCdMins" class="font-display text-xl sm:text-2xl font-black text-goldBright tabular-nums">00</div>
+            <div class="font-mono text-[9px] tracking-[0.22em] text-slate-400 mt-0.5">MINS</div>
+          </div>
+          <div class="rounded-xl bat-surface border border-gold/30 px-2 py-3 text-center">
+            <div id="introCdSecs" class="font-display text-xl sm:text-2xl font-black text-goldBright tabular-nums">00</div>
+            <div class="font-mono text-[9px] tracking-[0.22em] text-slate-400 mt-0.5">SECS</div>
+          </div>
+        </div>
+        <!-- Animated signal-progress ring: visually fills the wait with movement -->
+        <div class="intro-signal-pulse" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] text-slate-400 uppercase text-center px-2">
+          The Bat-Signal unlocks at midnight &middot; 28.11.2026
+        </p>
+      </div>
+
+      <!-- Activate Button (hidden until the countdown reaches zero) -->
+      <div id="introCtaWrap" class="opacity-0 translate-y-3 transition-all duration-700 w-full sm:w-auto hidden">
         <button
           type="button"
           id="activateSignalBtn"
@@ -1359,14 +1436,14 @@
             p.textContent = `> ${line}`;
             introTerminalLines.appendChild(p);
           });
-          introCtaWrap.classList.remove('opacity-0', 'translate-y-3');
+          if (BIRTHDAY_TARGET - Date.now() <= 0) revealIntroCta();
           return;
         }
 
         let lineIdx = 0;
         function typeNextLine() {
           if (lineIdx >= lines.length) {
-            introCtaWrap.classList.remove('opacity-0', 'translate-y-3');
+            if (BIRTHDAY_TARGET - Date.now() <= 0) revealIntroCta();
             return;
           }
           const lineText = lines[lineIdx];
@@ -1426,11 +1503,34 @@
        * ====================================================================== */
       const BIRTHDAY_TARGET = new Date(2026, 10, 28, 0, 0, 0).getTime(); // Month 10 = November
 
+      // Intro countdown refs (nullable if the DOM nodes aren't present)
+      const introCdDays = document.getElementById('introCdDays');
+      const introCdHours = document.getElementById('introCdHours');
+      const introCdMins = document.getElementById('introCdMins');
+      const introCdSecs = document.getElementById('introCdSecs');
+      const introCountdownWrap = document.getElementById('introCountdownWrap');
+
+      function revealIntroCta() {
+        if (!introCtaWrap) return;
+        if (!introCtaWrap.classList.contains('hidden')) return;
+        introCtaWrap.classList.remove('hidden');
+        introCtaWrap.classList.remove('opacity-0', 'translate-y-3');
+        introCtaWrap.classList.add('reveal-ready');
+        if (introCountdownWrap) {
+          introCountdownWrap.style.transition = 'opacity 600ms ease, transform 600ms ease';
+          introCountdownWrap.style.opacity = '0';
+          introCountdownWrap.style.transform = 'translateY(-6px)';
+          setTimeout(() => { introCountdownWrap.classList.add('hidden'); }, 650);
+        }
+      }
+
       function updateCountdown() {
         const diff = BIRTHDAY_TARGET - Date.now();
         if (diff <= 0) {
           countdownActiveView.classList.add('hidden');
           countdownCompleteView.classList.remove('hidden');
+          // Also reveal the Activate button on the intro now that the protocol is live
+          revealIntroCta();
           if (!state.midnightTriggered && !state.introActive) {
             state.midnightTriggered = true;
             releaseCelebration();
@@ -1442,10 +1542,20 @@
         const mins = Math.floor((diff / (1000 * 60)) % 60);
         const secs = Math.floor((diff / 1000) % 60);
 
-        cdDays.textContent = String(days).padStart(2, '0');
-        cdHours.textContent = String(hours).padStart(2, '0');
-        cdMins.textContent = String(mins).padStart(2, '0');
-        cdSecs.textContent = String(secs).padStart(2, '0');
+        const dd = String(days).padStart(2, '0');
+        const hh = String(hours).padStart(2, '0');
+        const mm = String(mins).padStart(2, '0');
+        const ss = String(secs).padStart(2, '0');
+
+        cdDays.textContent = dd;
+        cdHours.textContent = hh;
+        cdMins.textContent = mm;
+        cdSecs.textContent = ss;
+
+        if (introCdDays) introCdDays.textContent = dd;
+        if (introCdHours) introCdHours.textContent = hh;
+        if (introCdMins) introCdMins.textContent = mm;
+        if (introCdSecs) introCdSecs.textContent = ss;
       }
 
       /* ======================================================================
