@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>THE DARK KNIGHT TRANSMISSION — HAPPY BIRTHDAY LAKSHYA</title>
+  <meta name="theme-color" content="#040507" />
+
+  <!-- Google Fonts: Orbitron (Headings), Inter (Body), JetBrains Mono (Terminal & Binary) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN for Mobile-First Responsive Utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#040507',
+            gotham: '#090c12',
+            batSurface: '#0f131c',
+            batBorder: '#232a36',
+            gold: '#d4af37',
+            goldBright: '#f5c842',
+            amberWarm: '#f59e0b',
+            amberDeep: '#d97706',
+          },
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Dark Knight Atmospheric Styling & Animations -->
+  <style>
+    :root {
+      --bg-obsidian: #040507;
+      --gold-metallic: #d4af37;
+      --gold-bright: #f5c842;
+      --amber-glow: #f59e0b;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #e2e8f0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Sleek Rim-Lit Movie Poster Glass Surface */
+    .bat-surface {
+      background: linear-gradient(180deg, rgba(14, 18, 27, 0.78) 0%, rgba(7, 9, 14, 0.90) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(245, 200, 66, 0.16);
+    }
+
+    /* Metallic Gold Shimmering Title */
+    .gold-shimmer {
+      background: linear-gradient(
+        110deg,
+        #b8860b 0%,
+        #d4af37 22%,
+        #fef08a 46%,
+        #f5c842 64%,
+        #d97706 82%,
+        #d4af37 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 5.2s linear infinite;
+    }
+
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    /* Pulsing Bat-Signal Halo */
+    .signal-halo {
+      background: radial-gradient(circle, rgba(245, 200, 66, 0.36) 0%, rgba(217, 119, 6, 0.14) 44%, rgba(4, 5, 7, 0) 74%);
+      animation: haloPulse 3.6s ease-in-out infinite;
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(1); opacity: 0.78; }
+      50% { transform: scale(1.09); opacity: 1; }
+    }
+
+    /* Cursor Blink */
+    .cursor-blink {
+      animation: blinkCursor 0.85s step-end infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Metallic Gold Primary Pill CTA */
+    .btn-bat-gold {
+      background: linear-gradient(135deg, #f5c842 0%, #d4af37 52%, #b47b11 100%);
+      color: #040507;
+      box-shadow: 0 0 26px rgba(245, 200, 66, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.2s ease;
+    }
+
+    .btn-bat-gold:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 36px rgba(245, 200, 66, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-bat-gold:active {
+      transform: scale(0.97);
+    }
+
+    /* Sleek Floating Glass Pill Button */
+    .btn-bat-pill {
+      background: rgba(12, 16, 24, 0.82);
+      border: 1px solid rgba(212, 175, 55, 0.30);
+      color: #f5c842;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-bat-pill:hover {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: rgba(245, 200, 66, 0.75);
+      box-shadow: 0 0 18px rgba(245, 200, 66, 0.2);
+    }
+
+    .btn-bat-pill:active {
+      transform: scale(0.96);
+    }
+
+    .btn-bat-pill.active-pill {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: #f5c842;
+      box-shadow: 0 0 18px rgba(245, 200, 66, 0.32);
+      color: #fef08a;
+    }
+
+    /* Scene 1 Exit Animation */
+    #introScene {
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #introScene.scene-exit {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    #mainExperience {
+      transition: opacity 0.9s ease;
+    }
+
+    #celebrationBanner {
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Hide Scrollbars for Clean Horizontal Swipe Strips on Mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Allow Vertical Scroll While Dragging Bat-Signal Flashlight on Canvas */
+    #binaryCanvas {
+      touch-action: pan-y;
+      cursor: crosshair;
+    }
+
+    /* Thumbnail Active Ring */
+    .thumb-active {
+      border-color: #f5c842 !important;
+      box-shadow: 0 0 16px rgba(245, 200, 66, 0.45);
+      transform: translateY(-2px);
+    }
+
+    /* Accessibility: Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .gold-shimmer,
+      .signal-halo,
+      .cursor-blink {
+        animation: none !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* User request: hide "Through The Years" section + all year labels */
+    section[aria-label="Through The Years Memory Archive"] { display: none !important; }
+    #lightboxYear { display: none !important; }
+    /* thumbnail year tag (auto-generated span near the bottom of each thumb) */
+    #thumbnailStrip span.font-mono.font-bold,
+    #memoryArchiveGrid span.font-mono.font-bold { display: none !important; }
+    /* portrait viewer top-left "LIVE" year chip */
+    #portraitYearChip, [id*="YearChip"] { display: none !important; }
+  </style>
+</head>
+
+<body class="font-sans selection:bg-gold/30 selection:text-goldBright">
+
+  <!-- ==================== FULL-SCREEN GOTHAM SKYLINE, RAIN & BAT-SIGNAL CANVAS ==================== -->
+  <canvas id="gothamCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <!-- Cinematic Depth Vignette -->
+  <div class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(ellipse_at_50%_10%,rgba(212,175,55,0.06)_0%,rgba(4,5,7,0.52)_55%,rgba(4,5,7,0.92)_100%)]" aria-hidden="true"></div>
+
+  <!-- Fireworks, Flying Bats & Binary Celebration Particles Overlay -->
+  <canvas id="celebrationCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40" aria-hidden="true"></canvas>
+
+  <!-- Floating Celebration Banner -->
+  <div
+    id="celebrationBanner"
+    class="fixed top-4 left-1/2 -translate-x-1/2 -translate-y-6 opacity-0 pointer-events-none z-50 w-[92%] max-w-md px-5 py-3.5 rounded-2xl bat-surface border-goldBright/60 text-center"
+    role="status"
+    aria-live="polite"
+  >
+    <p class="font-mono text-[10px] tracking-[0.26em] text-amberWarm uppercase">GOTHAM CELEBRATION PROTOCOL</p>
+    <p class="font-display text-lg sm:text-2xl font-black tracking-wider gold-shimmer mt-0.5">HAPPY BIRTHDAY LAKSHYA</p>
+  </div>
+
+  <!-- Floating Sound Toggle Pill (Bottom Left, Mobile Safe-Area Aware) -->
+  <button
+    type="button"
+    id="soundToggleBtn"
+    class="fixed bottom-4 left-4 z-40 hidden items-center gap-2 px-3.5 py-2.5 min-h-[44px] rounded-full bat-surface border-gold/40 text-goldBright font-mono text-[11px] font-semibold tracking-wider uppercase shadow-lg cursor-pointer"
+    aria-label="Toggle Sound Effects"
+  >
+    <span id="soundIcon" aria-hidden="true">🔊</span>
+    <span id="soundLabel">Sound On</span>
+  </button>
+
+  <!-- ==================== SCENE 1: CINEMATIC OPENING ==================== -->
+  <section
+    id="introScene"
+    class="fixed inset-0 z-30 flex flex-col items-center justify-center px-5 py-8 bg-obsidian/92 backdrop-blur-sm"
+    aria-label="Cinematic Opening"
+  >
+    <div class="w-full max-w-md flex flex-col items-center text-center gap-6 sm:gap-7">
+
+      <!-- Glowing Golden Bat-Signal Crest -->
+      <div class="relative flex items-center justify-center">
+        <div class="signal-halo absolute w-60 h-36 sm:w-72 sm:h-44 rounded-full pointer-events-none"></div>
+        <div class="relative px-7 py-4 sm:px-9 sm:py-5 rounded-full bg-gotham/90 border border-gold/50 shadow-[0_0_40px_rgba(245,200,66,0.3)]">
+          <svg
+            viewBox="0 0 240 100"
+            class="w-28 h-12 sm:w-36 sm:h-16 text-goldBright drop-shadow-[0_0_18px_rgba(245,200,66,0.9)]"
+            fill="currentColor"
+            aria-label="Golden Bat-Signal"
+          >
+            <path d="M120 92 C114 74 102 64 88 64 C78 64 68 70 60 77 C60 63 50 53 36 53 C24 53 12 60 4 68 C10 40 34 18 68 13 C62 24 64 36 74 42 C82 46 92 43 97 35 C101 28 103 19 105 12 L111 27 L120 25 L129 27 L135 12 C137 19 139 28 143 35 C148 43 158 46 166 42 C176 36 178 24 172 13 C206 18 230 40 236 68 C228 60 216 53 204 53 C190 53 180 63 180 77 C172 70 162 64 152 64 C138 64 126 74 120 92 Z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Batcomputer Terminal Handshake -->
+      <div class="w-full rounded-2xl bat-surface px-5 py-5 text-left font-mono text-xs sm:text-sm">
+        <div class="flex items-center justify-between border-b border-batBorder pb-2.5 mb-3 text-[10px] tracking-[0.22em] text-slate-400">
+          <span>BATCOMPUTER // UPLINK_09</span>
+          <span class="text-goldBright">28.11.2026</span>
+        </div>
+        <div id="introTerminalLines" class="min-h-[104px] space-y-2 tracking-wider text-goldBright/95"></div>
+      </div>
+
+      <!-- Activate Button -->
+      <div id="introCtaWrap" class="opacity-0 translate-y-3 transition-all duration-700 w-full sm:w-auto">
+        <button
+          type="button"
+          id="activateSignalBtn"
+          class="btn-bat-gold w-full sm:w-auto min-h-[52px] inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-display font-extrabold text-xs sm:text-sm tracking-[0.16em] uppercase cursor-pointer"
+        >
+          <span>ACTIVATE THE BAT-SIGNAL</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CINEMATIC EXPERIENCE ==================== -->
+  <div id="mainExperience" class="relative z-10 opacity-0 pointer-events-none">
+    <div class="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-7 sm:pt-12 pb-24 flex flex-col gap-10 sm:gap-14">
+
+      <!-- ==================== SCENE 2: HERO ANNOUNCEMENT & LIVE COUNTDOWN ==================== -->
+      <header class="text-center flex flex-col items-center gap-3.5 sm:gap-4">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-batSurface/85 border border-gold/35 shadow-[0_0_20px_rgba(212,175,55,0.16)] max-w-full">
+          <span class="w-2 h-2 rounded-full bg-goldBright animate-pulse shrink-0"></span>
+          <span class="font-mono text-[10px] sm:text-xs tracking-[0.22em] text-goldBright uppercase truncate">
+            28 NOVEMBER 2026 // GOTHAM TRANSMISSION
+          </span>
+        </div>
+
+        <svg
+          viewBox="0 0 240 100"
+          class="w-16 h-7 sm:w-20 sm:h-8 text-goldBright drop-shadow-[0_0_14px_rgba(245,200,66,0.65)]"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M120 92 C114 74 102 64 88 64 C78 64 68 70 60 77 C60 63 50 53 36 53 C24 53 12 60 4 68 C10 40 34 18 68 13 C62 24 64 36 74 42 C82 46 92 43 97 35 C101 28 103 19 105 12 L111 27 L120 25 L129 27 L135 12 C137 19 139 28 143 35 C148 43 158 46 166 42 C176 36 178 24 172 13 C206 18 230 40 236 68 C228 60 216 53 204 53 C190 53 180 63 180 77 C172 70 162 64 152 64 C138 64 126 74 120 92 Z" />
+        </svg>
+
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-wider uppercase leading-[1.12] gold-shimmer drop-shadow-[0_0_26px_rgba(212,175,55,0.3)] px-1">
+          HAPPY BIRTHDAY, LAKSHYA!
+        </h1>
+
+        <p class="font-mono text-[11px] sm:text-sm md:text-base tracking-[0.2em] text-slate-300 uppercase max-w-2xl">
+          THE DARK KNIGHT OF TODAY. <span class="text-goldBright">GOTHAM'S FINEST.</span>
+        </p>
+
+        <!-- Live Batcomputer Countdown to 28 Nov 2026 00:00:00 -->
+        <div id="countdownWrapper" class="mt-1 w-full max-w-md rounded-2xl bat-surface px-4 py-3.5 sm:px-5 sm:py-4">
+          <div id="countdownActiveView">
+            <p class="font-mono text-[10px] tracking-[0.24em] text-amberWarm uppercase mb-2.5">
+              COUNTDOWN TO BIRTHDAY PROTOCOL // 00:00
+            </p>
+            <div class="grid grid-cols-4 gap-2 font-mono">
+              <div class="rounded-xl bg-obsidian/75 border border-batBorder py-2 px-1">
+                <div id="cdDays" class="font-display text-lg sm:text-2xl font-extrabold text-goldBright">00</div>
+                <div class="text-[9px] tracking-widest text-slate-400 uppercase mt-0.5">Days</div>
+              </div>
+              <div class="rounded-xl bg-obsidian/75 border border-batBorder py-2 px-1">
+                <div id="cdHours" class="font-display text-lg sm:text-2xl font-extrabold text-goldBright">00</div>
+                <div class="text-[9px] tracking-widest text-slate-400 uppercase mt-0.5">Hours</div>
+              </div>
+              <div class="rounded-xl bg-obsidian/75 border border-batBorder py-2 px-1">
+                <div id="cdMins" class="font-display text-lg sm:text-2xl font-extrabold text-goldBright">00</div>
+                <div class="text-[9px] tracking-widest text-slate-400 uppercase mt-0.5">Mins</div>
+              </div>
+              <div class="rounded-xl bg-obsidian/75 border border-batBorder py-2 px-1">
+                <div id="cdSecs" class="font-display text-lg sm:text-2xl font-extrabold text-goldBright">00</div>
+                <div class="text-[9px] tracking-widest text-slate-400 uppercase mt-0.5">Secs</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Midnight Triggered State -->
+          <div id="countdownCompleteView" class="hidden py-1">
+            <p class="font-mono text-[10px] tracking-[0.26em] text-amberWarm uppercase">
+              PROTOCOL UNLOCKED // 28 NOVEMBER 2026
+            </p>
+            <p class="font-display text-sm sm:text-lg font-extrabold tracking-wider gold-shimmer mt-1">
+              MISSION ACTIVE // HAPPY BIRTHDAY LAKSHYA
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== SCENE 3: FAST REAL-COLOR BINARY PORTRAIT + TRANSITIONS ==================== -->
+      <main id="binaryMonitorSection" aria-label="Binary Portrait Monitor">
+        <section class="relative w-full rounded-3xl bat-surface overflow-hidden">
+
+          <!-- Subtle Gold Rim Corner Brackets -->
+          <div class="pointer-events-none absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-goldBright/75 rounded-tl-sm z-20"></div>
+          <div class="pointer-events-none absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-goldBright/75 rounded-tr-sm z-20"></div>
+          <div class="pointer-events-none absolute bottom-3 left-3 w-4 h-4 border-b-2 border-l-2 border-goldBright/75 rounded-bl-sm z-20"></div>
+          <div class="pointer-events-none absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-goldBright/75 rounded-br-sm z-20"></div>
+
+          <!-- Monitor Header -->
+          <div class="flex items-center justify-between gap-2 px-4 sm:px-6 py-3 bg-obsidian/85 border-b border-batBorder/80">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-goldBright shadow-[0_0_10px_#f5c842] shrink-0"></span>
+              <span id="activePhotoTitle" class="font-mono text-[11px] sm:text-xs text-slate-200 font-semibold tracking-wider truncate uppercase">
+                Birthday Archive: 2022
+              </span>
+            </div>
+            <div class="flex items-center gap-2.5 font-mono text-[10px] sm:text-xs shrink-0">
+              <span id="activePhotoCounter" class="text-slate-400">1 / 9</span>
+              <span id="portraitModeBadge" class="px-2.5 py-0.5 rounded-full bg-gold/15 text-goldBright border border-gold/40 font-bold tracking-wider uppercase">
+                LIVE 01
+              </span>
+            </div>
+          </div>
+
+          <!-- Binary Portrait Stage -->
+          <div id="portraitStage" class="relative w-full bg-obsidian flex items-center justify-center p-2.5 sm:p-5 min-h-[320px] sm:min-h-[460px]">
+            <!-- High-DPI Fast Real-Color Binary Canvas -->
+            <canvas
+              id="binaryCanvas"
+              class="block max-w-full rounded-2xl"
+              aria-label="Lakshya Real-Color Binary Portrait"
+            ></canvas>
+
+            <!-- Original Photo View -->
+            <img
+              id="originalPhotoImg"
+              alt="Lakshya Photograph"
+              class="hidden max-w-full max-h-[70vh] w-auto h-auto rounded-2xl border border-gold/40 shadow-[0_0_32px_rgba(212,175,55,0.22)] object-contain"
+            />
+
+            <!-- Floating Prev / Next Transition Arrows -->
+            <button
+              type="button"
+              id="prevPhotoBtn"
+              class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-obsidian/75 hover:bg-goldBright hover:text-obsidian text-goldBright border border-gold/45 backdrop-blur-md flex items-center justify-center transition-all cursor-pointer shadow-lg"
+              aria-label="Previous Photo"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="nextPhotoBtn"
+              class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-obsidian/75 hover:bg-goldBright hover:text-obsidian text-goldBright border border-gold/45 backdrop-blur-md flex items-center justify-center transition-all cursor-pointer shadow-lg"
+              aria-label="Next Photo"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </button>
+
+            <!-- Subtle Flashlight Tip Badge -->
+            <div
+              id="flashlightHint"
+              class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-obsidian/80 border border-gold/30 font-mono text-[10px] text-goldBright/90 tracking-wider whitespace-nowrap backdrop-blur-sm"
+            >
+              ✨ Slide finger or mouse to shine Bat-Signal
+            </div>
+          </div>
+
+          <!-- Sleek Floating Pill Controls -->
+          <div class="px-3.5 sm:px-6 pt-3.5 pb-3 bg-obsidian/85 border-t border-batBorder/80 flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              id="autoPlayBtn"
+              class="btn-bat-pill active-pill min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full font-mono text-[11px] sm:text-xs font-semibold cursor-pointer"
+            >
+              <span id="autoPlayDot" class="w-2 h-2 rounded-full bg-goldBright animate-pulse"></span>
+              <span id="autoPlayLabel">Auto-Play: ON</span>
+            </button>
+
+            <button
+              type="button"
+              id="replayScanBtn"
+              class="btn-bat-pill min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full font-mono text-[11px] sm:text-xs font-semibold cursor-pointer"
+            >
+              <span>↻ Replay Scan</span>
+            </button>
+
+            <button
+              type="button"
+              id="viewOriginalBtn"
+              class="btn-bat-pill min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full font-mono text-[11px] sm:text-xs font-semibold cursor-pointer"
+            >
+              <span>Original Photo</span>
+            </button>
+
+            <button
+              type="button"
+              id="viewBinaryBtn"
+              class="btn-bat-pill active-pill min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full font-mono text-[11px] sm:text-xs font-semibold cursor-pointer"
+            >
+              <span>01 Binary View</span>
+            </button>
+          </div>
+
+          <!-- Horizontal Touch-Swipeable 9-Photo Thumbnail Strip -->
+          <div class="px-3.5 sm:px-6 pb-4 pt-1 bg-obsidian/85">
+            <div
+              id="thumbnailStrip"
+              class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1.5 snap-x snap-mandatory"
+              aria-label="Select Memory Photo"
+            ></div>
+          </div>
+
+        </section>
+      </main>
+
+      <!-- ==================== SCENE 4: "THROUGH THE YEARS" GOTHAM MEMORY ARCHIVE ==================== -->
+      <section aria-label="Through The Years Memory Archive" class="flex flex-col gap-4 sm:gap-5">
+        <div class="flex flex-wrap items-end justify-between gap-2 px-1">
+          <div>
+            <p class="font-mono text-[10px] sm:text-xs tracking-[0.24em] text-amberWarm uppercase">
+              WAYNE ARCHIVE // 2017 &rarr; 2026
+            </p>
+            <h2 class="font-display text-xl sm:text-3xl font-extrabold tracking-wide text-slate-100 mt-0.5">
+              THROUGH THE YEARS
+            </h2>
+          </div>
+          <p class="font-mono text-[11px] text-slate-400 md:hidden">
+            Swipe &rarr; Tap photo to zoom
+          </p>
+        </div>
+
+        <!-- Horizontal Scroll-Snap on Mobile, 3-Column Grid on Desktop -->
+        <div
+          id="memoryArchiveGrid"
+          class="flex md:grid md:grid-cols-3 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 -mx-3.5 px-3.5 md:mx-0 md:px-0"
+        ></div>
+      </section>
+
+      <!-- ==================== SCENE 5: ENCRYPTED BIRTHDAY LETTER ==================== -->
+      <section id="letterSection" class="rounded-3xl bat-surface overflow-hidden" aria-label="Personal Birthday Letter">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-7 py-3.5 bg-obsidian/85 border-b border-batBorder/80">
+          <div class="flex items-center gap-2 font-mono text-[11px] sm:text-xs text-goldBright tracking-wider">
+            <span class="font-bold">&gt;_</span>
+            <span>ENCRYPTED_MESSAGE // PRIORITY: ALPHA</span>
+          </div>
+          <button
+            type="button"
+            id="skipTypingBtn"
+            class="hidden font-mono text-[11px] text-slate-400 hover:text-goldBright transition-colors py-1 px-2 cursor-pointer"
+          >
+            [Show Full Message]
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-8 lg:p-10 flex flex-col gap-5">
+          <div>
+            <p class="font-mono text-[10px] sm:text-[11px] tracking-[0.24em] text-amberWarm uppercase mb-1.5">
+              INCOMING PERSONAL TRANSMISSION
+            </p>
+            <h2 class="font-display text-lg sm:text-2xl font-bold tracking-wide text-goldBright">
+              A SPECIAL TRANSMISSION FOR LAKSHYA
+            </h2>
+          </div>
+
+          <div class="relative rounded-2xl bg-obsidian/70 border border-batBorder/80 p-4 sm:p-6 min-h-[170px]">
+            <p
+              id="wishBodyDisplay"
+              class="font-mono text-xs sm:text-sm md:text-[15px] leading-relaxed text-slate-200 whitespace-pre-line"
+            ></p>
+            <span id="letterCursor" class="inline-block w-2 h-4 bg-goldBright align-middle ml-0.5 cursor-blink"></span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-batBorder/80 font-mono text-xs sm:text-sm">
+            <div class="text-slate-400">
+              <span class="text-goldBright">TRANSMITTED BY:</span>
+              <span class="text-slate-100 font-semibold ml-1.5">Your Brother</span>
+            </div>
+            <div class="text-slate-500 text-[11px] sm:text-xs">
+              DATE: <span class="text-goldBright">28 NOVEMBER 2026</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCENE 6A: INTERACTIVE CELEBRATION ==================== -->
+      <section class="rounded-3xl bat-surface p-6 sm:p-10 text-center flex flex-col items-center gap-4" aria-label="Interactive Celebration">
+        <p class="font-mono text-[10px] sm:text-xs tracking-[0.24em] text-amberWarm uppercase">
+          GOTHAM SKYLINE // CELEBRATION OVERRIDE
+        </p>
+        <h2 class="font-display text-xl sm:text-3xl font-extrabold tracking-wide text-slate-100">
+          LIGHT UP THE GOTHAM SKY
+        </h2>
+        <p class="text-slate-400 text-xs sm:text-sm max-w-lg leading-relaxed">
+          Launch golden fireworks, summon flying bat silhouettes, and release a cascade of binary celebration particles in honor of Lakshya.
+        </p>
+        <button
+          type="button"
+          id="releaseCelebrationBtn"
+          class="btn-bat-gold mt-2 w-full sm:w-auto min-h-[52px] inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-display font-extrabold text-xs sm:text-sm tracking-[0.16em] uppercase cursor-pointer"
+        >
+          <span>RELEASE THE CELEBRATION</span>
+          <span aria-hidden="true">🦇</span>
+        </button>
+      </section>
+
+      <!-- ==================== SCENE 6B: CLASSIFIED SECRET FILE ==================== -->
+      <section class="rounded-3xl bat-surface overflow-hidden" aria-label="Classified Secret Surprise">
+        <button
+          type="button"
+          id="classifiedTriggerBtn"
+          class="w-full text-left px-5 sm:px-8 py-5 sm:py-6 flex flex-wrap items-center justify-between gap-4 hover:bg-gold/5 transition-colors cursor-pointer"
+          aria-expanded="false"
+        >
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div id="classifiedLockIcon" class="w-11 h-11 rounded-2xl bg-gold/10 border border-gold/40 flex items-center justify-center text-goldBright shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="font-mono text-[10px] sm:text-xs tracking-[0.22em] text-amberWarm uppercase">
+                WAYNE ARCHIVE // CLEARANCE LEVEL 10
+              </p>
+              <h2 class="font-display text-sm sm:text-lg font-bold tracking-wider text-goldBright truncate">
+                CLASSIFIED // ONLY FOR LAKSHYA
+              </h2>
+            </div>
+          </div>
+
+          <span
+            id="classifiedStatusPill"
+            class="px-3.5 py-2 rounded-full bg-obsidian border border-gold/45 font-mono text-[11px] font-bold tracking-wider text-goldBright uppercase shrink-0"
+          >
+            TAP TO DECRYPT
+          </span>
+        </button>
+
+        <!-- Animated Firewall Bypass -->
+        <div id="decryptSequenceBox" class="hidden px-5 sm:px-8 pb-6 border-t border-batBorder/70 pt-5">
+          <div class="font-mono text-xs text-goldBright mb-2 flex items-center justify-between gap-2">
+            <span id="decryptStatusText">BYPASSING WAYNE FIREWALL...</span>
+            <span id="decryptPercentText">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-obsidian overflow-hidden border border-batBorder">
+            <div id="decryptProgressBar" class="h-full w-0 bg-gradient-to-r from-amberDeep via-gold to-goldBright transition-all duration-150"></div>
+          </div>
+          <p id="decryptCipherLine" class="font-mono text-[10px] text-slate-500 mt-2 truncate"></p>
+        </div>
+
+        <!-- Unlocked Secret Message -->
+        <div id="classifiedContentBox" class="hidden px-5 sm:px-8 pb-7 pt-5 border-t border-gold/25 bg-obsidian/55">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 font-mono text-[10px] tracking-[0.2em] text-goldBright uppercase mb-3">
+            <span>ACCESS GRANTED // SUBJECT VERIFIED: LAKSHYA</span>
+          </div>
+          <p id="secretMessageDisplay" class="font-mono text-xs sm:text-sm md:text-[15px] leading-relaxed text-slate-200 whitespace-pre-line"></p>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="text-center pt-2 font-mono text-[10px] sm:text-[11px] text-slate-500 tracking-widest uppercase">
+        THE DARK KNIGHT TRANSMISSION &bull; BUILT FOR <span class="text-goldBright font-semibold">LAKSHYA</span> &bull; 28 NOVEMBER 2026
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- ==================== FULL-SCREEN PHOTO LIGHTBOX (SWIPE / PREV / NEXT) ==================== -->
+  <div
+    id="photoLightbox"
+    class="hidden fixed inset-0 z-50 bg-obsidian/95 backdrop-blur-lg flex-col items-center justify-between p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Memory Photo Viewer"
+  >
+    <!-- Top Bar -->
+    <div class="w-full max-w-4xl flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p id="lightboxYear" class="font-mono text-[10px] tracking-[0.22em] text-amberWarm uppercase"></p>
+        <h3 id="lightboxTitle" class="font-display text-sm sm:text-lg font-bold text-goldBright truncate"></h3>
+      </div>
+      <button
+        type="button"
+        id="closeLightboxBtn"
+        class="w-11 h-11 rounded-full bg-batSurface border border-gold/40 text-goldBright hover:bg-goldBright hover:text-obsidian flex items-center justify-center text-xl font-bold transition-colors shrink-0 cursor-pointer"
+        aria-label="Close Photo Viewer"
+      >
+        &times;
+      </button>
+    </div>
+
+    <!-- Image Container -->
+    <div id="lightboxTouchArea" class="relative flex-1 w-full max-w-4xl flex items-center justify-center my-3 overflow-hidden">
+      <img
+        id="lightboxImg"
+        alt="Lakshya Memory"
+        class="max-w-full max-h-[72vh] w-auto h-auto rounded-2xl border border-gold/35 shadow-[0_0_40px_rgba(0,0,0,0.9)] object-contain"
+      />
+      <div id="lightboxFallback" class="hidden flex-col items-center justify-center text-center p-8 rounded-2xl bat-surface">
+        <p class="font-display text-goldBright text-lg font-bold">PHOTO STANDBY</p>
+        <p class="font-mono text-xs text-slate-400 mt-1">Place images in ./photos/ folder to display</p>
+      </div>
+
+      <button
+        type="button"
+        id="lightboxPrevBtn"
+        class="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-obsidian/80 border border-gold/45 text-goldBright hover:bg-goldBright hover:text-obsidian flex items-center justify-center cursor-pointer"
+        aria-label="Previous Photo"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        id="lightboxNextBtn"
+        class="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-obsidian/80 border border-gold/45 text-goldBright hover:bg-goldBright hover:text-obsidian flex items-center justify-center cursor-pointer"
+        aria-label="Next Photo"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Bottom Action -->
+    <div class="w-full max-w-4xl flex items-center justify-between gap-3">
+      <span id="lightboxCounter" class="font-mono text-xs text-slate-400"></span>
+      <button
+        type="button"
+        id="lightboxDecodeBtn"
+        class="btn-bat-gold min-h-[44px] px-5 py-2.5 rounded-full font-display text-xs font-extrabold tracking-wider uppercase cursor-pointer"
+      >
+        Decode in 01 Binary
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== VANILLA JAVASCRIPT ENGINE ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+       * 1. PERMANENT 9-PHOTO ARCHIVE (EXACT FILENAMES IN ./photos/)
+       * ====================================================================== */
+      const PHOTOS = [
+        {
+          id: 0,
+          src: './photos/IMG20221128192326.jpg',
+          title: 'Birthday Archive',
+          year: '2022',
+          caption: 'Cake, smiles & another legendary year unlocked.',
+        },
+        {
+          id: 1,
+          src: './photos/Screenshot_2026-11-27-20-02-57-63_92460851df6f172a4592fca41cc2d2e6.jpg',
+          title: 'Built Different',
+          year: '2026',
+          caption: 'Standing tall — the Dark Knight of 2026.',
+        },
+        {
+          id: 2,
+          src: './photos/Screenshot_2020-05-11-12-26-06-000_com.facebook.katana.jpg',
+          title: 'The Origin Story • Beach Days',
+          year: 'ORIGIN',
+          caption: 'Where the brotherhood adventures first began.',
+        },
+        {
+          id: 3,
+          src: './photos/IMG_20170813_222551.jpg',
+          title: 'Brothers by the Sea',
+          year: '2017',
+          caption: 'Late-night beach laughs that never get old.',
+        },
+        {
+          id: 4,
+          src: './photos/IMG_20170813_222606.jpg',
+          title: 'Midnight Waves',
+          year: '2017',
+          caption: 'Ocean breeze and Gotham night energy.',
+        },
+        {
+          id: 5,
+          src: './photos/IMG_20180904_214559_HHT.jpg',
+          title: 'Classic Mirror Shot',
+          year: '2018',
+          caption: 'Unmatched confidence from day one.',
+        },
+        {
+          id: 6,
+          src: './photos/IMG_20180919_200957.jpg',
+          title: 'Family & Balloons',
+          year: '2018',
+          caption: 'Good times, bright balloons, and family.',
+        },
+        {
+          id: 7,
+          src: './photos/IMG_20181128_203213.jpg',
+          title: 'Chocolate Birthday',
+          year: '2018',
+          caption: '28 November 2018 — chocolate cake celebration.',
+        },
+        {
+          id: 8,
+          src: './photos/IMG-20210821-WA0004.jpg',
+          title: 'Home, Mom & Pups',
+          year: '2021',
+          caption: 'Warmest smiles with Mom and the pups.',
+        },
+      ];
+
+      // Chronological order for "Through The Years" gallery (2016/Origin -> 2026)
+      const CHRONO_ORDER = [2, 3, 4, 5, 6, 7, 8, 0, 1];
+
+      const WISH_BODY =
+        "Not every hero wears a cape — some just show up every single day as the kind of brother who makes life stronger, funnier, and infinitely better.\n\n" +
+        "From childhood beach days and midnight waves to every birthday cake we've celebrated together, watching you grow into the unstoppable person you are today is my favorite story.\n\n" +
+        "In a city of millions and a universe of 0s and 1s, you are the hero we need and the hero we deserve. May 2026 bring you fearless victories, sharp focus, and endless happiness.\n\n" +
+        "Own the night, stay built different, and happy birthday, Dark Knight.";
+
+      const SECRET_MESSAGE =
+        "Lakshya, no matter how busy life gets or how far our paths stretch, you will always have a brother in your corner — just like Batman and Robin (though we both know you always call dibs on being Batman).\n\n" +
+        "Thank you for every laugh, every memory in this archive, and for being the best brother anyone could ask for. Happy Birthday, bro! 🦇💛";
+
+      /* ======================================================================
+       * 2. ACCESSIBILITY & DOM REFERENCES
+       * ====================================================================== */
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let prefersReducedMotion = reducedMotionQuery.matches;
+      reducedMotionQuery.addEventListener('change', (e) => {
+        prefersReducedMotion = e.matches;
+      });
+
+      const gothamCanvas = document.getElementById('gothamCanvas');
+      const gothamCtx = gothamCanvas.getContext('2d');
+      const celebrationCanvas = document.getElementById('celebrationCanvas');
+      const celebrationCtx = celebrationCanvas.getContext('2d');
+      const celebrationBanner = document.getElementById('celebrationBanner');
+
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+
+      const introScene = document.getElementById('introScene');
+      const introTerminalLines = document.getElementById('introTerminalLines');
+      const introCtaWrap = document.getElementById('introCtaWrap');
+      const activateSignalBtn = document.getElementById('activateSignalBtn');
+      const mainExperience = document.getElementById('mainExperience');
+
+      const countdownActiveView = document.getElementById('countdownActiveView');
+      const countdownCompleteView = document.getElementById('countdownCompleteView');
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMins = document.getElementById('cdMins');
+      const cdSecs = document.getElementById('cdSecs');
+
+      const binaryMonitorSection = document.getElementById('binaryMonitorSection');
+      const activePhotoTitle = document.getElementById('activePhotoTitle');
+      const activePhotoCounter = document.getElementById('activePhotoCounter');
+      const portraitModeBadge = document.getElementById('portraitModeBadge');
+      const portraitStage = document.getElementById('portraitStage');
+      const binaryCanvas = document.getElementById('binaryCanvas');
+      const binaryCtx = binaryCanvas.getContext('2d');
+      const originalPhotoImg = document.getElementById('originalPhotoImg');
+      const flashlightHint = document.getElementById('flashlightHint');
+
+      const prevPhotoBtn = document.getElementById('prevPhotoBtn');
+      const nextPhotoBtn = document.getElementById('nextPhotoBtn');
+      const autoPlayBtn = document.getElementById('autoPlayBtn');
+      const autoPlayDot = document.getElementById('autoPlayDot');
+      const autoPlayLabel = document.getElementById('autoPlayLabel');
+      const replayScanBtn = document.getElementById('replayScanBtn');
+      const viewOriginalBtn = document.getElementById('viewOriginalBtn');
+      const viewBinaryBtn = document.getElementById('viewBinaryBtn');
+      const thumbnailStrip = document.getElementById('thumbnailStrip');
+      const memoryArchiveGrid = document.getElementById('memoryArchiveGrid');
+
+      const letterSection = document.getElementById('letterSection');
+      const wishBodyDisplay = document.getElementById('wishBodyDisplay');
+      const letterCursor = document.getElementById('letterCursor');
+      const skipTypingBtn = document.getElementById('skipTypingBtn');
+      const releaseCelebrationBtn = document.getElementById('releaseCelebrationBtn');
+
+      const classifiedTriggerBtn = document.getElementById('classifiedTriggerBtn');
+      const classifiedLockIcon = document.getElementById('classifiedLockIcon');
+      const classifiedStatusPill = document.getElementById('classifiedStatusPill');
+      const decryptSequenceBox = document.getElementById('decryptSequenceBox');
+      const decryptStatusText = document.getElementById('decryptStatusText');
+      const decryptPercentText = document.getElementById('decryptPercentText');
+      const decryptProgressBar = document.getElementById('decryptProgressBar');
+      const decryptCipherLine = document.getElementById('decryptCipherLine');
+      const classifiedContentBox = document.getElementById('classifiedContentBox');
+      const secretMessageDisplay = document.getElementById('secretMessageDisplay');
+
+      const photoLightbox = document.getElementById('photoLightbox');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+      const lightboxTouchArea = document.getElementById('lightboxTouchArea');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxFallback = document.getElementById('lightboxFallback');
+      const lightboxYear = document.getElementById('lightboxYear');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxCounter = document.getElementById('lightboxCounter');
+      const lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
+      const lightboxNextBtn = document.getElementById('lightboxNextBtn');
+      const lightboxDecodeBtn = document.getElementById('lightboxDecodeBtn');
+
+      /* ======================================================================
+       * 3. ZERO-DEPENDENCY WEB AUDIO DARK KNIGHT SOUND ENGINE
+       * ====================================================================== */
+      const SoundEngine = {
+        ctx: null,
+        muted: false,
+        ensureCtx() {
+          if (this.muted) return null;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+        playPowerUp() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+
+          // Deep Dark Knight sub-bass swell
+          const osc = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const filter = ctx.createBiquadFilter();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(48, now);
+          osc.frequency.exponentialRampToValueAtTime(92, now + 0.9);
+          osc.frequency.exponentialRampToValueAtTime(55, now + 1.8);
+
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(36, now);
+          osc2.frequency.exponentialRampToValueAtTime(54, now + 1.4);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(140, now);
+          filter.frequency.exponentialRampToValueAtTime(620, now + 0.75);
+          filter.frequency.exponentialRampToValueAtTime(160, now + 1.8);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.24, now + 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.9);
+
+          osc.connect(filter);
+          osc2.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now);
+          osc2.start(now);
+          osc.stop(now + 1.95);
+          osc2.stop(now + 1.95);
+        },
+        playTypeClick() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(760 + Math.random() * 240, now);
+          gain.gain.setValueAtTime(0.018, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.025);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.03);
+        },
+        playScanWhoosh() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(180, now);
+          osc.frequency.exponentialRampToValueAtTime(520, now + 0.28);
+          osc.frequency.exponentialRampToValueAtTime(220, now + 0.55);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.06, now + 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.6);
+        },
+        playDecryptBeep(pitch = 640) {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(pitch, now);
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        },
+        playFireworkBoom() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const bufferSize = Math.floor(ctx.sampleRate * 0.45);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2.2);
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(340, now);
+          filter.frequency.exponentialRampToValueAtTime(75, now + 0.42);
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start(now);
+        },
+      };
+
+      /* ======================================================================
+       * 4. APPLICATION STATE
+       * ====================================================================== */
+      const state = {
+        introActive: true,
+        rafId: null,
+        isTabHidden: document.hidden,
+        activePhotoIndex: 0,
+        showingOriginal: false,
+        autoPlayEnabled: true,
+        autoPlayTimer: null,
+        midnightTriggered: false,
+
+        // Image source cache
+        loadedImages: new Map(),
+        sourceCanvas: document.createElement('canvas'),
+
+        // Binary portrait compiled cells
+        cells: [],
+        cols: 0,
+        rows: 0,
+        cellSize: 7,
+        cssWidth: 600,
+        cssHeight: 450,
+        dpr: 1,
+        isScanning: false,
+        scanStartTime: 0,
+        scanDurationMs: 1350,
+        lastBinaryTick: 0,
+
+        // Interactive Bat-Signal Flashlight pointer
+        spotlight: {
+          active: false,
+          x: 0,
+          y: 0,
+          radius: 78,
+        },
+
+        // Letter & Classified & Lightbox
+        letterStarted: false,
+        letterTimer: null,
+        classifiedState: 'locked',
+        bannerTimer: null,
+        lightboxChronoPos: 0,
+      };
+
+      /* ======================================================================
+       * 5. ANIMATED GOTHAM SKYLINE, RAIN & VOLUMETRIC BAT-SIGNAL BACKGROUND
+       * ====================================================================== */
+      let skylineBuildings = [];
+      let rainDrops = [];
+      let mistClouds = [];
+      const BAT_PATH = new Path2D(
+        'M120 92 C114 74 102 64 88 64 C78 64 68 70 60 77 C60 63 50 53 36 53 C24 53 12 60 4 68 C10 40 34 18 68 13 C62 24 64 36 74 42 C82 46 92 43 97 35 C101 28 103 19 105 12 L111 27 L120 25 L129 27 L135 12 C137 19 139 28 143 35 C148 43 158 46 166 42 C176 36 178 24 172 13 C206 18 230 40 236 68 C228 60 216 53 204 53 C190 53 180 63 180 77 C172 70 162 64 152 64 C138 64 126 74 120 92 Z'
+      );
+
+      function resizeGothamCanvas() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        gothamCanvas.width = w;
+        gothamCanvas.height = h;
+
+        // Generate layered Gotham City buildings along bottom
+        skylineBuildings = [];
+        let x = -10;
+        while (x < w + 40) {
+          const bw = 28 + Math.random() * 54;
+          const bh = h * (0.09 + Math.random() * 0.16);
+          const hasSpire = Math.random() > 0.72;
+          const windows = [];
+          const cols = Math.max(2, Math.floor((bw - 10) / 10));
+          const rows = Math.max(3, Math.floor((bh - 16) / 12));
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              if (Math.random() < 0.24) {
+                windows.push({
+                  rx: 6 + c * 10,
+                  ry: 10 + r * 12,
+                  phase: Math.random() * Math.PI * 2,
+                  lit: Math.random() > 0.25,
+                });
+              }
+            }
+          }
+          skylineBuildings.push({ x, w: bw, h: bh, hasSpire, windows });
+          x += bw - 4;
+        }
+
+        // Slanted Gotham Rain Streaks (lightweight count for mobile)
+        const dropCount = w < 640 ? 46 : 82;
+        rainDrops = Array.from({ length: dropCount }, () => ({
+          x: Math.random() * (w + 160),
+          y: Math.random() * h,
+          len: 10 + Math.random() * 16,
+          speed: 5.5 + Math.random() * 5.5,
+          alpha: 0.08 + Math.random() * 0.14,
+        }));
+
+        // Drifting Mist Bands
+        mistClouds = Array.from({ length: 4 }, (_, idx) => ({
+          x: (w / 4) * idx,
+          y: h * (0.2 + idx * 0.17),
+          rx: 180 + Math.random() * 140,
+          ry: 45 + Math.random() * 35,
+          vx: 0.14 + Math.random() * 0.18,
+        }));
+      }
+
+      let lastGothamFrame = 0;
+      function drawGothamBackdrop(now) {
+        if (prefersReducedMotion && lastGothamFrame > 0) return;
+        if (now - lastGothamFrame < 33) return; // ~30fps smooth & battery-friendly
+        lastGothamFrame = now;
+
+        const ctx = gothamCtx;
+        const w = gothamCanvas.width;
+        const h = gothamCanvas.height;
+
+        // Deep Gotham Night Sky Gradient
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+        skyGrad.addColorStop(0, '#040507');
+        skyGrad.addColorStop(0.6, '#080b12');
+        skyGrad.addColorStop(1, '#0e131e');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Sweeping Volumetric Bat-Signal Beam
+        const sweep = Math.sin(now * 0.00042);
+        const originX = w * 0.78;
+        const originY = h * 0.94;
+        const targetX = w * (0.34 + sweep * 0.16);
+        const targetY = h * 0.20;
+        const cloudRadiusX = w < 640 ? 58 : 88;
+        const cloudRadiusY = w < 640 ? 34 : 50;
+
+        ctx.save();
+        const beamGrad = ctx.createLinearGradient(originX, originY, targetX, targetY);
+        beamGrad.addColorStop(0, 'rgba(245, 200, 66, 0.22)');
+        beamGrad.addColorStop(0.55, 'rgba(212, 175, 55, 0.08)');
+        beamGrad.addColorStop(1, 'rgba(245, 200, 66, 0.01)');
+        ctx.fillStyle = beamGrad;
+        ctx.beginPath();
+        ctx.moveTo(originX - 10, originY);
+        ctx.lineTo(targetX - cloudRadiusX, targetY);
+        ctx.lineTo(targetX + cloudRadiusX, targetY);
+        ctx.lineTo(originX + 10, originY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Projected Golden Bat-Signal Cloud Glow
+        const glowGrad = ctx.createRadialGradient(targetX, targetY, 4, targetX, targetY, cloudRadiusX);
+        glowGrad.addColorStop(0, 'rgba(254, 240, 138, 0.34)');
+        glowGrad.addColorStop(0.55, 'rgba(212, 175, 55, 0.16)');
+        glowGrad.addColorStop(1, 'rgba(4, 5, 7, 0)');
+        ctx.fillStyle = glowGrad;
+        ctx.beginPath();
+        ctx.ellipse(targetX, targetY, cloudRadiusX, cloudRadiusY, -0.14, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Bat Emblem Inside Cloud Projection
+        ctx.save();
+        const emblemScale = w < 640 ? 0.28 : 0.42;
+        ctx.translate(targetX - 120 * emblemScale, targetY - 50 * emblemScale);
+        ctx.scale(emblemScale, emblemScale);
+        ctx.fillStyle = 'rgba(4, 5, 7, 0.65)';
+        ctx.fill(BAT_PATH);
+        ctx.restore();
+        ctx.restore();
+
+        // Subtle Drifting Mist
+        for (let i = 0; i < mistClouds.length; i++) {
+          const m = mistClouds[i];
+          if (!prefersReducedMotion) {
+            m.x += m.vx;
+            if (m.x - m.rx > w) m.x = -m.rx;
+          }
+          const mGrad = ctx.createRadialGradient(m.x, m.y, 10, m.x, m.y, m.rx);
+          mGrad.addColorStop(0, 'rgba(38, 48, 66, 0.11)');
+          mGrad.addColorStop(1, 'rgba(4, 5, 7, 0)');
+          ctx.fillStyle = mGrad;
+          ctx.beginPath();
+          ctx.ellipse(m.x, m.y, m.rx, m.ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Slanted Gotham Rain
+        if (!prefersReducedMotion) {
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.14)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (let i = 0; i < rainDrops.length; i++) {
+            const d = rainDrops[i];
+            d.x -= d.speed * 0.22;
+            d.y += d.speed;
+            if (d.y > h) {
+              d.y = -20;
+              d.x = Math.random() * (w + 160);
+            }
+            ctx.moveTo(d.x, d.y);
+            ctx.lineTo(d.x - d.len * 0.22, d.y + d.len);
+          }
+          ctx.stroke();
+        }
+
+        // Layered Gotham Skyline Silhouette + Twinkling Amber Windows
+        for (let i = 0; i < skylineBuildings.length; i++) {
+          const b = skylineBuildings[i];
+          const topY = h - b.h;
+          ctx.fillStyle = '#05070c';
+          ctx.fillRect(b.x, topY, b.w, b.h);
+
+          if (b.hasSpire) {
+            ctx.fillRect(b.x + b.w * 0.46, topY - 18, 2.5, 18);
+          }
+
+          for (let j = 0; j < b.windows.length; j++) {
+            const win = b.windows[j];
+            if (!win.lit) continue;
+            const twinkle = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(now * 0.0018 + win.phase));
+            ctx.fillStyle = `rgba(245, 180, 55, ${twinkle})`;
+            ctx.fillRect(b.x + win.rx, topY + win.ry, 3.5, 5);
+          }
+        }
+      }
+
+      /* ======================================================================
+       * 6. SCENE 1: CINEMATIC OPENING HANDSHAKE
+       * ====================================================================== */
+      function runIntroSequence() {
+        const lines = [
+          'WAYNE ENTERPRISES',
+          'SECURE CONNECTION ESTABLISHED',
+          'INCOMING TRANSMISSION DETECTED',
+          'IDENTIFYING SUBJECT: LAKSHYA',
+        ];
+        introTerminalLines.innerHTML = '';
+
+        if (prefersReducedMotion) {
+          lines.forEach((line, idx) => {
+            const p = document.createElement('p');
+            p.className = idx === lines.length - 1 ? 'text-goldBright font-bold' : 'text-gold/90';
+            p.textContent = `> ${line}`;
+            introTerminalLines.appendChild(p);
+          });
+          introCtaWrap.classList.remove('opacity-0', 'translate-y-3');
+          return;
+        }
+
+        let lineIdx = 0;
+        function typeNextLine() {
+          if (lineIdx >= lines.length) {
+            introCtaWrap.classList.remove('opacity-0', 'translate-y-3');
+            return;
+          }
+          const lineText = lines[lineIdx];
+          const p = document.createElement('p');
+          p.className = lineIdx === lines.length - 1 ? 'text-goldBright font-bold' : 'text-gold/90';
+          const prefix = document.createElement('span');
+          prefix.className = 'text-amberWarm mr-1.5';
+          prefix.textContent = '>';
+          const span = document.createElement('span');
+          const cursor = document.createElement('span');
+          cursor.className = 'inline-block w-1.5 h-3.5 bg-goldBright ml-1 align-middle cursor-blink';
+
+          p.appendChild(prefix);
+          p.appendChild(span);
+          p.appendChild(cursor);
+          introTerminalLines.appendChild(p);
+
+          let charIdx = 0;
+          function typeChar() {
+            if (charIdx < lineText.length) {
+              span.textContent += lineText.charAt(charIdx);
+              charIdx++;
+              setTimeout(typeChar, 24);
+            } else {
+              cursor.remove();
+              lineIdx++;
+              setTimeout(typeNextLine, 220);
+            }
+          }
+          typeChar();
+        }
+        setTimeout(typeNextLine, 260);
+      }
+
+      function activateBatSignal() {
+        if (!state.introActive) return;
+        state.introActive = false;
+
+        SoundEngine.playPowerUp();
+        soundToggleBtn.classList.remove('hidden');
+        soundToggleBtn.classList.add('inline-flex');
+
+        introScene.classList.add('scene-exit');
+        mainExperience.classList.remove('opacity-0', 'pointer-events-none');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+
+        setTimeout(() => {
+          introScene.classList.add('hidden');
+        }, 850);
+
+        selectPhoto(0, true, false);
+        startAutoPlay();
+      }
+
+      /* ======================================================================
+       * 7. SCENE 2: LIVE MIDNIGHT COUNTDOWN (28 NOV 2026 00:00:00 LOCAL)
+       * ====================================================================== */
+      const BIRTHDAY_TARGET = new Date(2026, 10, 28, 0, 0, 0).getTime(); // Month 10 = November
+
+      function updateCountdown() {
+        const diff = BIRTHDAY_TARGET - Date.now();
+        if (diff <= 0) {
+          countdownActiveView.classList.add('hidden');
+          countdownCompleteView.classList.remove('hidden');
+          if (!state.midnightTriggered && !state.introActive) {
+            state.midnightTriggered = true;
+            releaseCelebration();
+          }
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = String(days).padStart(2, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMins.textContent = String(mins).padStart(2, '0');
+        cdSecs.textContent = String(secs).padStart(2, '0');
+      }
+
+      /* ======================================================================
+       * 8. SCENE 3: FAST REAL-COLOR BINARY PORTRAIT + BAT-SIGNAL FLASHLIGHT
+       * ====================================================================== */
+      function buildFallbackBatCanvas(photoObj) {
+        const w = 680;
+        const h = 500;
+        state.sourceCanvas.width = w;
+        state.sourceCanvas.height = h;
+        const ctx = state.sourceCanvas.getContext('2d');
+
+        ctx.fillStyle = '#040507';
+        ctx.fillRect(0, 0, w, h);
+
+        const grad = ctx.createRadialGradient(w / 2, 210, 20, w / 2, 210, 250);
+        grad.addColorStop(0, '#fef08a');
+        grad.addColorStop(0.52, '#d4af37');
+        grad.addColorStop(0.84, 'rgba(180, 120, 14, 0.35)');
+        grad.addColorStop(1, '#040507');
+
+        ctx.beginPath();
+        ctx.ellipse(w / 2, 210, 235, 142, 0, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(w / 2 - 180, 134);
+        ctx.scale(1.5, 1.5);
+        ctx.fillStyle = '#040507';
+        ctx.fill(BAT_PATH);
+        ctx.restore();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#f5c842';
+        ctx.font = '900 54px "Orbitron", sans-serif';
+        ctx.fillText('LAKSHYA', w / 2, 415);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '600 18px "JetBrains Mono", monospace';
+        ctx.fillText(photoObj.title.toUpperCase(), w / 2, 456);
+      }
+
+      function loadPhotoAsset(photoObj) {
+        return new Promise((resolve) => {
+          if (state.loadedImages.has(photoObj.src)) {
+            resolve(state.loadedImages.get(photoObj.src));
+            return;
+          }
+          const img = new Image();
+          img.onload = () => {
+            state.loadedImages.set(photoObj.src, img);
+            resolve(img);
+          };
+          img.onerror = () => {
+            state.loadedImages.set(photoObj.src, null);
+            resolve(null);
+          };
+          img.src = photoObj.src;
+        });
+      }
+
+      async function selectPhoto(index, triggerScan = true, playSound = true) {
+        const normalized = ((index % PHOTOS.length) + PHOTOS.length) % PHOTOS.length;
+        state.activePhotoIndex = normalized;
+        const photoObj = PHOTOS[normalized];
+
+        activePhotoTitle.textContent = photoObj.title;
+        activePhotoCounter.textContent = `${normalized + 1} / ${PHOTOS.length}`;
+        updateActiveThumbHighlight();
+
+        if (playSound && !state.introActive) {
+          SoundEngine.playScanWhoosh();
+        }
+
+        const img = await loadPhotoAsset(photoObj);
+        if (img) {
+          const maxDim = 900;
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (w > maxDim || h > maxDim) {
+            const sc = maxDim / Math.max(w, h);
+            w = Math.round(w * sc);
+            h = Math.round(h * sc);
+          }
+          state.sourceCanvas.width = w;
+          state.sourceCanvas.height = h;
+          const sCtx = state.sourceCanvas.getContext('2d');
+          sCtx.clearRect(0, 0, w, h);
+          sCtx.drawImage(img, 0, 0, w, h);
+          originalPhotoImg.src = photoObj.src;
+        } else {
+          buildFallbackBatCanvas(photoObj);
+          originalPhotoImg.src = state.sourceCanvas.toDataURL('image/png');
+        }
+
+        compileBinaryGrid(triggerScan);
+      }
+
+      function compileBinaryGrid(triggerScan = false) {
+        const srcW = state.sourceCanvas.width;
+        const srcH = state.sourceCanvas.height;
+        if (!srcW || !srcH) return;
+
+        const containerW = Math.max(280, Math.min(portraitStage.clientWidth - 20, 760));
+        const maxStageH = Math.max(320, Math.round(window.innerHeight * 0.66));
+        const aspect = srcW / srcH;
+
+        let displayW = containerW;
+        let displayH = Math.round(displayW / aspect);
+        if (displayH > maxStageH) {
+          displayH = maxStageH;
+          displayW = Math.round(displayH * aspect);
+        }
+
+        // Dense crisp grid for clear faces on both 360px phones and desktop
+        const targetCols = displayW < 400 ? 64 : displayW < 620 ? 84 : 102;
+        const cellSize = Math.max(5.2, displayW / targetCols);
+        const cols = Math.max(24, Math.floor(displayW / cellSize));
+        const rows = Math.max(24, Math.floor(displayH / cellSize));
+
+        const cssW = Math.round(cols * cellSize);
+        const cssH = Math.round(rows * cellSize);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        state.cols = cols;
+        state.rows = rows;
+        state.cellSize = cellSize;
+        state.cssWidth = cssW;
+        state.cssHeight = cssH;
+        state.dpr = dpr;
+        state.spotlight.radius = Math.max(58, Math.min(92, Math.round(cssW * 0.19)));
+
+        binaryCanvas.style.width = `${cssW}px`;
+        binaryCanvas.style.height = `${cssH}px`;
+        binaryCanvas.width = Math.round(cssW * dpr);
+        binaryCanvas.height = Math.round(cssH * dpr);
+
+        const sampleCanvas = document.createElement('canvas');
+        sampleCanvas.width = cols;
+        sampleCanvas.height = rows;
+        const sampleCtx = sampleCanvas.getContext('2d');
+        sampleCtx.drawImage(state.sourceCanvas, 0, 0, cols, rows);
+        const data = sampleCtx.getImageData(0, 0, cols, rows).data;
+
+        const cells = new Array(cols * rows);
+        let idx = 0;
+
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < cols; x++) {
+            const p = (y * cols + x) * 4;
+            // Subtle clarity boost for real-color binary readability on dark background
+            let r = data[p];
+            let g = data[p + 1];
+            let b = data[p + 2];
+
+            // Gentle brightness/contrast lift so faces pop clearly
+            r = Math.min(255, Math.max(0, Math.round((r - 128) * 1.14 + 138)));
+            g = Math.min(255, Math.max(0, Math.round((g - 128) * 1.14 + 138)));
+            b = Math.min(255, Math.max(0, Math.round((b - 128) * 1.14 + 138)));
+
+            const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+
+            cells[idx++] = {
+              x: x * cellSize + cellSize * 0.5,
+              y: y * cellSize + cellSize * 0.5,
+              color: lum < 0.06 ? 'rgb(34,30,22)' : `rgb(${r},${g},${b})`,
+              char: Math.random() > 0.5 ? '1' : '0',
+              threshold: (y / rows) * 0.88 + Math.random() * 0.12,
+            };
+          }
+        }
+
+        state.cells = cells;
+
+        if (triggerScan && !prefersReducedMotion) {
+          startScanReveal();
+        } else {
+          state.isScanning = false;
+          drawBinaryPortrait(performance.now(), true);
+        }
+      }
+
+      function startScanReveal() {
+        setViewMode('binary');
+        if (prefersReducedMotion) {
+          state.isScanning = false;
+          drawBinaryPortrait(performance.now(), true);
+          return;
+        }
+        state.isScanning = true;
+        state.scanStartTime = performance.now();
+        portraitModeBadge.textContent = 'DECODING...';
+      }
+
+      function setViewMode(mode) {
+        if (mode === 'original') {
+          state.showingOriginal = true;
+          binaryCanvas.classList.add('hidden');
+          flashlightHint.classList.add('hidden');
+          originalPhotoImg.classList.remove('hidden');
+          portraitModeBadge.textContent = 'ORIGINAL';
+          viewOriginalBtn.classList.add('active-pill');
+          viewBinaryBtn.classList.remove('active-pill');
+        } else {
+          state.showingOriginal = false;
+          originalPhotoImg.classList.add('hidden');
+          binaryCanvas.classList.remove('hidden');
+          flashlightHint.classList.remove('hidden');
+          portraitModeBadge.textContent = state.isScanning ? 'DECODING...' : 'LIVE 01';
+          viewBinaryBtn.classList.add('active-pill');
+          viewOriginalBtn.classList.remove('active-pill');
+        }
+      }
+
+      function drawBinaryPortrait(now, force = false) {
+        if (state.showingOriginal || state.cells.length === 0) return;
+
+        // ~28 ticks/sec fast-moving binary stream (~36ms interval)
+        const tickReady = !prefersReducedMotion && now - state.lastBinaryTick >= 36;
+        if (!force && !state.isScanning && !tickReady && !state.spotlight.active) return;
+
+        if (tickReady) {
+          state.lastBinaryTick = now;
+        }
+
+        const ctx = binaryCtx;
+        ctx.save();
+        ctx.scale(state.dpr, state.dpr);
+
+        ctx.fillStyle = '#040507';
+        ctx.fillRect(0, 0, state.cssWidth, state.cssHeight);
+
+        const fontSize = Math.max(6, Math.round(state.cellSize * 1.08));
+        ctx.font = `700 ${fontSize}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        let progress = 1;
+        if (state.isScanning) {
+          progress = (now - state.scanStartTime) / state.scanDurationMs;
+          if (progress >= 1) {
+            progress = 1;
+            state.isScanning = false;
+            portraitModeBadge.textContent = 'LIVE 01';
+          }
+        }
+
+        const cells = state.cells;
+        const len = cells.length;
+
+        for (let i = 0; i < len; i++) {
+          const c = cells[i];
+
+          if (state.isScanning) {
+            if (progress < c.threshold - 0.12) continue;
+            if (progress < c.threshold) {
+              ctx.fillStyle = '#f5c842';
+              ctx.fillText(Math.random() > 0.5 ? '1' : '0', c.x, c.y);
+              continue;
+            }
+          }
+
+          // Fast ~32% digit flip per tick for lively binary energy while keeping colors/face rock-solid
+          if (tickReady && Math.random() < 0.32) {
+            c.char = c.char === '1' ? '0' : '1';
+          }
+
+          ctx.fillStyle = c.color;
+          ctx.fillText(c.char, c.x, c.y);
+        }
+
+        // Golden Scanning Beam during photo transition / scan reveal
+        if (state.isScanning) {
+          const scanY = Math.min(state.cssHeight, progress * state.cssHeight * 1.04);
+          const beam = ctx.createLinearGradient(0, scanY - 32, 0, scanY + 6);
+          beam.addColorStop(0, 'rgba(245, 200, 66, 0)');
+          beam.addColorStop(0.75, 'rgba(212, 175, 55, 0.38)');
+          beam.addColorStop(1, 'rgba(254, 240, 138, 0.95)');
+          ctx.fillStyle = beam;
+          ctx.fillRect(0, scanY - 32, state.cssWidth, 38);
+        }
+
+        // Interactive Bat-Signal Flashlight: reveals crisp original photo right through the 0s & 1s
+        if (state.spotlight.active) {
+          const { x, y, radius } = state.spotlight;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.drawImage(state.sourceCanvas, 0, 0, state.cssWidth, state.cssHeight);
+
+          // Soft warm golden inner rim
+          const rim = ctx.createRadialGradient(x, y, radius * 0.55, x, y, radius);
+          rim.addColorStop(0, 'rgba(245, 200, 66, 0)');
+          rim.addColorStop(0.85, 'rgba(245, 200, 66, 0.22)');
+          rim.addColorStop(1, 'rgba(245, 200, 66, 0.72)');
+          ctx.fillStyle = rim;
+          ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+          ctx.restore();
+
+          // Outer golden spotlight ring
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(245, 200, 66, 0.75)';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      /* Bat-Signal Flashlight Pointer Handlers (Mouse + Touch without blocking vertical scroll) */
+      function updateSpotlightFromEvent(clientX, clientY) {
+        const rect = binaryCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+          state.spotlight.active = true;
+          state.spotlight.x = x;
+          state.spotlight.y = y;
+          flashlightHint.classList.add('opacity-0');
+        }
+      }
+
+      binaryCanvas.addEventListener('pointermove', (e) => {
+        updateSpotlightFromEvent(e.clientX, e.clientY);
+      });
+      binaryCanvas.addEventListener('pointerdown', (e) => {
+        updateSpotlightFromEvent(e.clientX, e.clientY);
+      });
+      binaryCanvas.addEventListener('pointerleave', () => {
+        state.spotlight.active = false;
+      });
+      binaryCanvas.addEventListener('pointerup', () => {
+        setTimeout(() => {
+          state.spotlight.active = false;
+        }, 400);
+      });
+
+      /* Auto-Play Slideshow (Smooth Golden Scan Morph Every 6 Seconds) */
+      function startAutoPlay() {
+        stopAutoPlay();
+        if (!state.autoPlayEnabled || prefersReducedMotion) return;
+        state.autoPlayTimer = setInterval(() => {
+          if (!state.isTabHidden && !state.introActive && !state.showingOriginal && photoLightbox.classList.contains('hidden')) {
+            selectPhoto(state.activePhotoIndex + 1, true, false);
+          }
+        }, 6000);
+      }
+
+      function stopAutoPlay() {
+        if (state.autoPlayTimer) {
+          clearInterval(state.autoPlayTimer);
+          state.autoPlayTimer = null;
+        }
+      }
+
+      function toggleAutoPlay() {
+        state.autoPlayEnabled = !state.autoPlayEnabled;
+        if (state.autoPlayEnabled) {
+          autoPlayBtn.classList.add('active-pill');
+          autoPlayDot.classList.add('animate-pulse', 'bg-goldBright');
+          autoPlayDot.classList.remove('bg-slate-500');
+          autoPlayLabel.textContent = 'Auto-Play: ON';
+          startAutoPlay();
+        } else {
+          autoPlayBtn.classList.remove('active-pill');
+          autoPlayDot.classList.remove('animate-pulse', 'bg-goldBright');
+          autoPlayDot.classList.add('bg-slate-500');
+          autoPlayLabel.textContent = 'Auto-Play: OFF';
+          stopAutoPlay();
+        }
+      }
+
+      /* ======================================================================
+       * 9. BUILD THUMBNAIL STRIP & "THROUGH THE YEARS" GALLERY + LIGHTBOX
+       * ====================================================================== */
+      function buildThumbnailStrip() {
+        thumbnailStrip.innerHTML = '';
+        PHOTOS.forEach((photo, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.photoIdx = String(idx);
+          btn.className =
+            'thumb-item snap-start shrink-0 relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 border-batBorder bg-gotham transition-all duration-200 cursor-pointer focus:outline-none';
+          btn.setAttribute('aria-label', `Decode ${photo.title}`);
+
+          const img = document.createElement('img');
+          img.src = photo.src;
+          img.alt = photo.title;
+          img.loading = 'lazy';
+          img.className = 'w-full h-full object-cover';
+          img.onerror = () => {
+            img.classList.add('hidden');
+            fallback.classList.remove('hidden');
+            fallback.classList.add('flex');
+          };
+
+          const fallback = document.createElement('div');
+          fallback.className = 'hidden w-full h-full items-center justify-center bg-obsidian font-mono text-[10px] font-bold text-goldBright';
+          fallback.textContent = `0${idx + 1}`;
+
+          const yearTag = document.createElement('span');
+          yearTag.className = 'absolute bottom-0 inset-x-0 bg-obsidian/80 font-mono text-[9px] font-bold text-goldBright py-0.5 text-center';
+          yearTag.textContent = photo.year;
+
+          btn.appendChild(img);
+          btn.appendChild(fallback);
+          btn.appendChild(yearTag);
+
+          btn.addEventListener('click', () => {
+            selectPhoto(idx, true, true);
+            if (state.autoPlayEnabled) startAutoPlay();
+          });
+
+          thumbnailStrip.appendChild(btn);
+        });
+      }
+
+      function updateActiveThumbHighlight() {
+        const items = thumbnailStrip.querySelectorAll('.thumb-item');
+        items.forEach((el) => {
+          const isMatch = Number(el.dataset.photoIdx) === state.activePhotoIndex;
+          el.classList.toggle('thumb-active', isMatch);
+          if (isMatch) {
+            el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
+        });
+      }
+
+      function buildMemoryArchiveGallery() {
+        memoryArchiveGrid.innerHTML = '';
+        CHRONO_ORDER.forEach((photoIdx, chronoPos) => {
+          const photo = PHOTOS[photoIdx];
+
+          const card = document.createElement('article');
+          card.className =
+            'snap-center shrink-0 w-[80vw] max-w-[300px] md:w-auto md:max-w-none rounded-2xl bat-surface overflow-hidden flex flex-col group';
+
+          // Photo Frame (Tap to Open Lightbox)
+          const mediaBtn = document.createElement('button');
+          mediaBtn.type = 'button';
+          mediaBtn.className = 'relative w-full aspect-[4/3] bg-obsidian overflow-hidden cursor-pointer block';
+          mediaBtn.setAttribute('aria-label', `Zoom ${photo.title}`);
+
+          const img = document.createElement('img');
+          img.src = photo.src;
+          img.alt = photo.title;
+          img.loading = 'lazy';
+          img.className = 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105';
+          img.onerror = () => {
+            img.classList.add('hidden');
+            fb.classList.remove('hidden');
+            fb.classList.add('flex');
+          };
+
+          const fb = document.createElement('div');
+          fb.className = 'hidden w-full h-full flex-col items-center justify-center bg-gotham p-4 text-center';
+          fb.innerHTML = `<span class="font-display text-goldBright text-sm font-bold">${photo.year}</span><span class="font-mono text-[10px] text-slate-400 mt-1">${photo.title}</span>`;
+
+          const badge = document.createElement('span');
+          badge.className =
+            'absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-obsidian/85 border border-gold/45 font-mono text-[10px] font-bold tracking-wider text-goldBright backdrop-blur-sm';
+          badge.textContent = photo.year;
+
+          mediaBtn.appendChild(img);
+          mediaBtn.appendChild(fb);
+          mediaBtn.appendChild(badge);
+          mediaBtn.addEventListener('click', () => openLightbox(chronoPos));
+
+          // Card Body + "Decode in 01" Action
+          const body = document.createElement('div');
+          body.className = 'p-4 flex flex-col justify-between gap-3 flex-1';
+
+          const info = document.createElement('div');
+          const title = document.createElement('h3');
+          title.className = 'font-display text-xs sm:text-sm font-bold text-slate-100 tracking-wide';
+          title.textContent = photo.title;
+
+          const cap = document.createElement('p');
+          cap.className = 'text-slate-400 text-xs mt-1 leading-relaxed';
+          cap.textContent = photo.caption;
+
+          info.appendChild(title);
+          info.appendChild(cap);
+
+          const decodeBtn = document.createElement('button');
+          decodeBtn.type = 'button';
+          decodeBtn.className =
+            'btn-bat-pill w-full min-h-[44px] px-3.5 py-2 rounded-xl font-mono text-[11px] font-bold tracking-wider uppercase cursor-pointer';
+          decodeBtn.textContent = '01 Decode in Binary';
+          decodeBtn.addEventListener('click', () => {
+            selectPhoto(photoIdx, true, true);
+            if (state.autoPlayEnabled) startAutoPlay();
+            binaryMonitorSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+
+          body.appendChild(info);
+          body.appendChild(decodeBtn);
+
+          card.appendChild(mediaBtn);
+          card.appendChild(body);
+          memoryArchiveGrid.appendChild(card);
+        });
+      }
+
+      /* Full-Screen Lightbox with Touch Swipe */
+      function openLightbox(chronoPos) {
+        state.lightboxChronoPos = ((chronoPos % CHRONO_ORDER.length) + CHRONO_ORDER.length) % CHRONO_ORDER.length;
+        renderLightboxPhoto();
+        photoLightbox.classList.remove('hidden');
+        photoLightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        photoLightbox.classList.add('hidden');
+        photoLightbox.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function renderLightboxPhoto() {
+        const photoIdx = CHRONO_ORDER[state.lightboxChronoPos];
+        const photo = PHOTOS[photoIdx];
+        lightboxYear.textContent = `ARCHIVE // ${photo.year}`;
+        lightboxTitle.textContent = photo.title;
+        lightboxCounter.textContent = `${state.lightboxChronoPos + 1} / ${CHRONO_ORDER.length}`;
+
+        lightboxFallback.classList.add('hidden');
+        lightboxImg.classList.remove('hidden');
+        lightboxImg.src = photo.src;
+        lightboxImg.onerror = () => {
+          lightboxImg.classList.add('hidden');
+          lightboxFallback.classList.remove('hidden');
+          lightboxFallback.classList.add('flex');
+        };
+      }
+
+      let lbTouchStartX = 0;
+      lightboxTouchArea.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) lbTouchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      lightboxTouchArea.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - lbTouchStartX;
+        if (Math.abs(dx) > 45) {
+          openLightbox(state.lightboxChronoPos + (dx < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+
+      /* ======================================================================
+       * 10. SCENE 5: ENCRYPTED BIRTHDAY LETTER TERMINAL TYPING
+       * ====================================================================== */
+      function renderLetterFull() {
+        if (state.letterTimer) {
+          clearTimeout(state.letterTimer);
+          state.letterTimer = null;
+        }
+        wishBodyDisplay.textContent = WISH_BODY;
+        letterCursor.classList.add('hidden');
+        skipTypingBtn.classList.add('hidden');
+        state.letterStarted = true;
+      }
+
+      function startLetterTyping() {
+        if (state.letterStarted) return;
+        state.letterStarted = true;
+
+        if (prefersReducedMotion) {
+          renderLetterFull();
+          return;
+        }
+
+        wishBodyDisplay.textContent = '';
+        letterCursor.classList.remove('hidden');
+        skipTypingBtn.classList.remove('hidden');
+
+        let idx = 0;
+        let clickSkip = 0;
+        function tick() {
+          if (idx < WISH_BODY.length) {
+            wishBodyDisplay.textContent += WISH_BODY.slice(idx, idx + 2);
+            idx += 2;
+            clickSkip++;
+            if (clickSkip % 4 === 0) SoundEngine.playTypeClick();
+            state.letterTimer = setTimeout(tick, 22);
+          } else {
+            letterCursor.classList.add('hidden');
+            skipTypingBtn.classList.add('hidden');
+            state.letterTimer = null;
+          }
+        }
+        tick();
+      }
+
+      function setupLetterObserver() {
+        if (!('IntersectionObserver' in window)) {
+          renderLetterFull();
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && !state.introActive && !state.letterStarted) {
+                startLetterTyping();
+                observer.disconnect();
+              }
+            });
+          },
+          { threshold: 0.22 }
+        );
+        observer.observe(letterSection);
+      }
+
+      /* ======================================================================
+       * 11. SCENE 6A: GOLDEN FIREWORKS, FLYING BATS & BINARY PARTICLES
+       * ====================================================================== */
+      const MAX_PARTICLES = 220;
+      let celebrationParticles = [];
+      let celebrationBats = [];
+      let celebrationRockets = [];
+
+      function resizeCelebrationCanvas() {
+        celebrationCanvas.width = window.innerWidth;
+        celebrationCanvas.height = window.innerHeight;
+      }
+
+      function drawBatSilhouette(ctx, size) {
+        const s = size / 24;
+        ctx.beginPath();
+        ctx.moveTo(0, 8 * s);
+        ctx.bezierCurveTo(-3 * s, 2 * s, -9 * s, 2 * s, -12 * s, 5 * s);
+        ctx.bezierCurveTo(-13 * s, 0, -18 * s, -2 * s, -24 * s, 2 * s);
+        ctx.bezierCurveTo(-20 * s, -8 * s, -12 * s, -12 * s, -6 * s, -8 * s);
+        ctx.lineTo(-4 * s, -13 * s);
+        ctx.lineTo(-2 * s, -8 * s);
+        ctx.lineTo(2 * s, -8 * s);
+        ctx.lineTo(4 * s, -13 * s);
+        ctx.lineTo(6 * s, -8 * s);
+        ctx.bezierCurveTo(12 * s, -12 * s, 20 * s, -8 * s, 24 * s, 2 * s);
+        ctx.bezierCurveTo(18 * s, -2 * s, 13 * s, 0, 12 * s, 5 * s);
+        ctx.bezierCurveTo(9 * s, 2 * s, 3 * s, 2 * s, 0, 8 * s);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function spawnFireworkBurst(x, y) {
+        SoundEngine.playFireworkBoom();
+        const palette = ['#fef08a', '#f5c842', '#d4af37', '#f59e0b', '#d97706'];
+        const count = Math.min(36, MAX_PARTICLES - celebrationParticles.length);
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const speed = 1.8 + Math.random() * 4.8;
+          const isBinary = Math.random() > 0.58;
+          celebrationParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            gravity: 0.055,
+            drag: 0.975,
+            alpha: 1,
+            decay: 0.011 + Math.random() * 0.008,
+            size: isBinary ? 11 + Math.random() * 4 : 2.2 + Math.random() * 2.2,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            isBinary,
+            char: Math.random() > 0.5 ? '1' : '0',
+          });
+        }
+      }
+
+      function releaseCelebration() {
+        celebrationBanner.classList.remove('opacity-0', '-translate-y-6');
+        celebrationBanner.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(state.bannerTimer);
+        state.bannerTimer = setTimeout(() => {
+          celebrationBanner.classList.add('opacity-0', '-translate-y-6');
+          celebrationBanner.classList.remove('opacity-100', 'translate-y-0');
+        }, 4200);
+
+        if (prefersReducedMotion) return;
+
+        const w = celebrationCanvas.width;
+        const h = celebrationCanvas.height;
+        const xPositions = [w * 0.2, w * 0.8, w * 0.36, w * 0.66];
+        xPositions.forEach((tx, idx) => {
+          setTimeout(() => {
+            celebrationRockets.push({
+              x: tx + (Math.random() - 0.5) * 35,
+              y: h + 10,
+              targetY: h * (0.14 + Math.random() * 0.2),
+              vy: -(9.5 + Math.random() * 2.5),
+            });
+          }, idx * 260);
+        });
+
+        const batCount = w < 640 ? 7 : 12;
+        for (let i = 0; i < batCount; i++) {
+          const fromLeft = i % 2 === 0;
+          celebrationBats.push({
+            x: fromLeft ? -40 - Math.random() * 140 : w + 40 + Math.random() * 140,
+            y: h * (0.14 + Math.random() * 0.55),
+            vx: (fromLeft ? 1 : -1) * (2.6 + Math.random() * 2.4),
+            vy: -0.35 + (Math.random() - 0.5) * 0.8,
+            wavePhase: Math.random() * Math.PI * 2,
+            size: 16 + Math.random() * 12,
+            alpha: 0.9,
+          });
+        }
+      }
+
+      function updateAndDrawCelebration(now) {
+        if (
+          celebrationRockets.length === 0 &&
+          celebrationParticles.length === 0 &&
+          celebrationBats.length === 0
+        ) {
+          return;
+        }
+        const ctx = celebrationCtx;
+        ctx.clearRect(0, 0, celebrationCanvas.width, celebrationCanvas.height);
+
+        for (let i = celebrationRockets.length - 1; i >= 0; i--) {
+          const r = celebrationRockets[i];
+          r.y += r.vy;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#fef08a';
+          ctx.fill();
+          if (r.y <= r.targetY) {
+            spawnFireworkBurst(r.x, r.y);
+            celebrationRockets.splice(i, 1);
+          }
+        }
+
+        for (let i = celebrationParticles.length - 1; i >= 0; i--) {
+          const p = celebrationParticles[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            celebrationParticles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          if (p.isBinary) {
+            ctx.font = `700 ${Math.round(p.size)}px "JetBrains Mono", monospace`;
+            ctx.fillText(p.char, p.x, p.y);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        for (let i = celebrationBats.length - 1; i >= 0; i--) {
+          const b = celebrationBats[i];
+          b.x += b.vx;
+          b.y += b.vy + Math.sin(now * 0.008 + b.wavePhase) * 0.9;
+          if (b.x < -220 || b.x > celebrationCanvas.width + 220) {
+            celebrationBats.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = b.alpha;
+          ctx.translate(b.x, b.y);
+          ctx.rotate(Math.sin(now * 0.01 + b.wavePhase) * 0.14);
+          ctx.fillStyle = '#d4af37';
+          ctx.shadowColor = 'rgba(245, 200, 66, 0.55)';
+          ctx.shadowBlur = 10;
+          drawBatSilhouette(ctx, b.size);
+          ctx.restore();
+        }
+      }
+
+      /* ======================================================================
+       * 12. SCENE 6B: CLASSIFIED SECRET DOSSIER UNLOCK
+       * ====================================================================== */
+      function handleClassifiedUnlock() {
+        if (state.classifiedState === 'decrypting') return;
+
+        if (state.classifiedState === 'unlocked') {
+          const isHidden = classifiedContentBox.classList.toggle('hidden');
+          classifiedTriggerBtn.setAttribute('aria-expanded', String(!isHidden));
+          classifiedStatusPill.textContent = isHidden ? 'OPEN FILE' : 'HIDE FILE';
+          return;
+        }
+
+        state.classifiedState = 'decrypting';
+        classifiedStatusPill.textContent = 'DECRYPTING...';
+        decryptSequenceBox.classList.remove('hidden');
+
+        if (prefersReducedMotion) {
+          finishClassifiedUnlock();
+          return;
+        }
+
+        const steps = [
+          { pct: 25, label: 'BYPASSING WAYNE FIREWALL...', pitch: 520 },
+          { pct: 58, label: 'VERIFYING BIOMETRICS: LAKSHYA...', pitch: 660 },
+          { pct: 88, label: 'DECRYPTING ARCHIVE #1128...', pitch: 820 },
+          { pct: 100, label: 'ACCESS GRANTED.', pitch: 1040 },
+        ];
+
+        let stepIdx = 0;
+        const cipherInterval = setInterval(() => {
+          let bits = '';
+          for (let i = 0; i < 40; i++) bits += Math.random() > 0.5 ? '1' : '0';
+          decryptCipherLine.textContent = `KEY_STREAM: ${bits}`;
+        }, 70);
+
+        function nextStep() {
+          if (stepIdx >= steps.length) {
+            clearInterval(cipherInterval);
+            setTimeout(finishClassifiedUnlock, 220);
+            return;
+          }
+          const s = steps[stepIdx++];
+          SoundEngine.playDecryptBeep(s.pitch);
+          decryptStatusText.textContent = s.label;
+          decryptPercentText.textContent = `${s.pct}%`;
+          decryptProgressBar.style.width = `${s.pct}%`;
+          setTimeout(nextStep, 280);
+        }
+        nextStep();
+      }
+
+      function finishClassifiedUnlock() {
+        state.classifiedState = 'unlocked';
+        decryptSequenceBox.classList.add('hidden');
+        secretMessageDisplay.textContent = SECRET_MESSAGE;
+        classifiedContentBox.classList.remove('hidden');
+        classifiedTriggerBtn.setAttribute('aria-expanded', 'true');
+        classifiedStatusPill.textContent = 'DECRYPTED';
+        classifiedLockIcon.innerHTML = `
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 119 0v3.75M3.75 21.75h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H3.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+        `;
+      }
+
+      /* ======================================================================
+       * 13. UNIFIED ANIMATION LOOP (PAUSES WHEN BROWSER TAB IS HIDDEN)
+       * ====================================================================== */
+      function mainLoop(now) {
+        if (state.isTabHidden) {
+          state.rafId = null;
+          return;
+        }
+        drawGothamBackdrop(now);
+        if (!state.introActive) {
+          drawBinaryPortrait(now);
+        }
+        updateAndDrawCelebration(now);
+        state.rafId = requestAnimationFrame(mainLoop);
+      }
+
+      function startLoop() {
+        if (!state.rafId && !state.isTabHidden) {
+          state.rafId = requestAnimationFrame(mainLoop);
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        state.isTabHidden = document.hidden;
+        if (state.isTabHidden) {
+          if (state.rafId) {
+            cancelAnimationFrame(state.rafId);
+            state.rafId = null;
+          }
+        } else {
+          startLoop();
+        }
+      });
+
+      /* ======================================================================
+       * 14. EVENT LISTENERS & INITIALIZATION
+       * ====================================================================== */
+      activateSignalBtn.addEventListener('click', activateBatSignal);
+
+      soundToggleBtn.addEventListener('click', () => {
+        SoundEngine.muted = !SoundEngine.muted;
+        soundIcon.textContent = SoundEngine.muted ? '🔇' : '🔊';
+        soundLabel.textContent = SoundEngine.muted ? 'Muted' : 'Sound On';
+      });
+
+      prevPhotoBtn.addEventListener('click', () => {
+        selectPhoto(state.activePhotoIndex - 1, true, true);
+        if (state.autoPlayEnabled) startAutoPlay();
+      });
+
+      nextPhotoBtn.addEventListener('click', () => {
+        selectPhoto(state.activePhotoIndex + 1, true, true);
+        if (state.autoPlayEnabled) startAutoPlay();
+      });
+
+      autoPlayBtn.addEventListener('click', toggleAutoPlay);
+      replayScanBtn.addEventListener('click', () => {
+        SoundEngine.playScanWhoosh();
+        startScanReveal();
+      });
+      viewOriginalBtn.addEventListener('click', () => setViewMode('original'));
+      viewBinaryBtn.addEventListener('click', () => setViewMode('binary'));
+
+      skipTypingBtn.addEventListener('click', renderLetterFull);
+      releaseCelebrationBtn.addEventListener('click', releaseCelebration);
+      classifiedTriggerBtn.addEventListener('click', handleClassifiedUnlock);
+
+      closeLightboxBtn.addEventListener('click', closeLightbox);
+      lightboxPrevBtn.addEventListener('click', () => openLightbox(state.lightboxChronoPos - 1));
+      lightboxNextBtn.addEventListener('click', () => openLightbox(state.lightboxChronoPos + 1));
+      lightboxDecodeBtn.addEventListener('click', () => {
+        const photoIdx = CHRONO_ORDER[state.lightboxChronoPos];
+        closeLightbox();
+        selectPhoto(photoIdx, true, true);
+        if (state.autoPlayEnabled) startAutoPlay();
+        binaryMonitorSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      photoLightbox.addEventListener('click', (e) => {
+        if (e.target === photoLightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (photoLightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(state.lightboxChronoPos - 1);
+        if (e.key === 'ArrowRight') openLightbox(state.lightboxChronoPos + 1);
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          resizeGothamCanvas();
+          resizeCelebrationCanvas();
+          if (!state.introActive) {
+            compileBinaryGrid(false);
+          }
+        }, 160);
+      });
+
+      function init() {
+        resizeGothamCanvas();
+        resizeCelebrationCanvas();
+        buildThumbnailStrip();
+        buildMemoryArchiveGallery();
+        setupLetterObserver();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        runIntroSequence();
+        startLoop();
+
+        // Preload hero birthday photo in background while Scene 1 plays
+        loadPhotoAsset(PHOTOS[0]);
+      }
+
+      window.addEventListener('load', init);
+    })();
+  </script>
+</body>
+</html>
