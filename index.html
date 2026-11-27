@@ -232,6 +232,29 @@
 
     /* Fireworks / celebration particles should sit BEHIND content, never over text */
     canvas#fireworksCanvas, canvas[id*="particle" i], canvas[id*="firework" i] { z-index: 1 !important; pointer-events: none; }
+
+    /* Landing-page atmosphere: let the Gotham canvas skyline, drifting mist and sweeping beam
+       show through the intro — just a soft vignette so the terminal card at the bottom stays legible. */
+    .intro-sky {
+      /* Transparent top (sky + beam show) and transparent bottom (skyline shows);
+         soft dark band in the middle where the emblem + terminal sit, so text stays readable. */
+      background:
+        radial-gradient(60% 45% at 50% 18%, rgba(245, 200, 66, 0.10), transparent 70%),
+        linear-gradient(to bottom,
+          rgba(4, 5, 7, 0.00) 0%,
+          rgba(4, 5, 7, 0.00) 42%,
+          rgba(4, 5, 7, 0.55) 56%,
+          rgba(4, 5, 7, 0.78) 70%,
+          rgba(4, 5, 7, 0.55) 86%,
+          rgba(4, 5, 7, 0.00) 100%
+        );
+      backdrop-filter: none !important;
+    }
+    /* Keep the intro content centred vertically so the sky and skyline both frame it */
+    #introScene { align-items: center !important; justify-content: center !important; padding-top: 2rem; padding-bottom: 2rem; }
+    /* Make sure the gothamCanvas sits behind the intro but above the page body */
+    #gothamCanvas { z-index: 0; }
+    #introScene { isolation: auto; }
   </style>
 </head>
 
@@ -271,7 +294,7 @@
   <!-- ==================== SCENE 1: CINEMATIC OPENING ==================== -->
   <section
     id="introScene"
-    class="fixed inset-0 z-30 flex flex-col items-center justify-center px-5 py-8 bg-obsidian/92 backdrop-blur-sm"
+    class="fixed inset-0 z-30 flex flex-col items-end justify-end px-5 pb-10 pt-16 intro-sky"
     aria-label="Cinematic Opening"
   >
     <div class="w-full max-w-md flex flex-col items-center text-center gap-6 sm:gap-7">
