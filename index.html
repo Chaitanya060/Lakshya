@@ -255,6 +255,68 @@
     /* Make sure the gothamCanvas sits behind the intro but above the page body */
     #gothamCanvas { z-index: 0; }
     #introScene { isolation: auto; }
+
+    /* ============================================================
+       SMOOTHNESS PASS — shared motion tokens, scroll-reveal, hover polish
+       ============================================================ */
+    :root {
+      --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-fast: 180ms;
+      --dur-med: 420ms;
+      --dur-slow: 780ms;
+    }
+    html { scroll-behavior: smooth; }
+    body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+    /* Global interactive polish — buttons, pills, cards */
+    button, .btn-bat-gold, .btn-bat-pill, [class*="rounded-"][class*="bat-"] {
+      transition: transform var(--dur-fast) var(--ease-out-soft),
+                  box-shadow var(--dur-med) var(--ease-out-soft),
+                  background-color var(--dur-fast) var(--ease-out-soft),
+                  border-color var(--dur-fast) var(--ease-out-soft),
+                  opacity var(--dur-fast) var(--ease-out-soft);
+      will-change: transform;
+    }
+    button:hover, .btn-bat-gold:hover, .btn-bat-pill:hover { transform: translateY(-1px); }
+    button:active, .btn-bat-gold:active, .btn-bat-pill:active { transform: translateY(0) scale(0.97); }
+
+    /* Soft lift on all the gold-trimmed cards */
+    .bat-surface { transition: box-shadow var(--dur-med) var(--ease-out-soft), transform var(--dur-med) var(--ease-out-soft); }
+    .bat-surface:hover { box-shadow: 0 10px 40px -8px rgba(245, 200, 66, 0.18); }
+
+    /* Scroll-reveal — each section fades + rises into view once */
+    .reveal-up { opacity: 0; transform: translateY(24px); transition: opacity var(--dur-slow) var(--ease-out-soft), transform var(--dur-slow) var(--ease-out-soft); }
+    .reveal-up.is-in { opacity: 1; transform: translateY(0); }
+
+    /* Smoother photo swap in the viewer (reduces hard-cut to black between photos) */
+    #binaryCanvas, #portraitImg, [id*="photoImg"] {
+      transition: opacity var(--dur-med) var(--ease-in-out-soft), filter var(--dur-med) var(--ease-out-soft);
+    }
+
+    /* Perf hints on the hot-path canvases */
+    #binaryCanvas, #gothamCanvas, #fireworksCanvas { will-change: transform, opacity; transform: translateZ(0); backface-visibility: hidden; }
+
+    /* Glow pulse for the bat emblem, slower & smoother */
+    .signal-halo {
+      background: radial-gradient(closest-side, rgba(245,200,66,0.35), transparent 70%);
+      animation: haloPulse 4.5s var(--ease-in-out-soft) infinite;
+    }
+    @keyframes haloPulse {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 0.95; transform: scale(1.06); }
+    }
+
+    /* Honor reduced-motion universally */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-up { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 
@@ -2482,6 +2544,27 @@
       // Hook: start music the first time the user clicks "Activate the Bat-Signal"
       const btn = document.getElementById('activateSignalBtn');
       if (btn) btn.addEventListener('click', () => window.BatMusic.start(), { once: true });
+
+      // Scroll-reveal: tag every main section and fade them in as the user scrolls
+      const tagAndObserve = () => {
+        const nodes = document.querySelectorAll('#mainExperience > div > *, #mainExperience section, #mainExperience header');
+        const seen = new WeakSet();
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+        nodes.forEach(n => {
+          if (seen.has(n)) return;
+          seen.add(n);
+          n.classList.add('reveal-up');
+          io.observe(n);
+        });
+      };
+      // Run once the main experience is exposed (after Activate click triggers it)
+      if (btn) btn.addEventListener('click', () => setTimeout(tagAndObserve, 900), { once: true });
+      // Also run on load in case user lands past the intro
+      window.addEventListener('load', () => setTimeout(tagAndObserve, 200));
 
       // Hook: the on-page sound toggle also controls background music
       const soundBtn = document.getElementById('soundToggleBtn');
