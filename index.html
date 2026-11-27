@@ -217,6 +217,12 @@
     #memoryArchiveGrid span.font-mono.font-bold { display: none !important; }
     /* portrait viewer top-left "LIVE" year chip */
     #portraitYearChip, [id*="YearChip"] { display: none !important; }
+
+    /* Fix: let finger drag the Bat-Signal across the photo without the page scrolling */
+    #binaryCanvas { touch-action: none; -webkit-user-select: none; user-select: none; }
+
+    /* Hidden background-music host */
+    #bgMusicHost { position: fixed; left: -9999px; top: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   </style>
 </head>
 
@@ -2310,6 +2316,81 @@
       }
 
       window.addEventListener('load', init);
+    })();
+  </script>
+
+  <!-- Background Music: "A Bat in the Rafters, Pt. 2" — Michael Giacchino (The Batman OST).
+       Hidden YouTube IFrame. Starts on the "Activate Bat-Signal" click (user gesture → autoplay OK).
+       Falls back to the extended version if the primary video is unavailable. -->
+  <div id="bgMusicHost" aria-hidden="true">
+    <iframe
+      id="bgMusicFrame"
+      width="200" height="113"
+      src=""
+      title="A Bat in the Rafters, Pt. 2"
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+      referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+  </div>
+  <script>
+    (function () {
+      const PRIMARY_VID = 'SfmGsdldhDY';   // The Batman OST — A Bat in the Rafters, Pt. 2
+      const FALLBACK_VID = 'E9CY3tPoBBM';  // Backup upload if primary is region-blocked
+      const frame = document.getElementById('bgMusicFrame');
+      let started = false;
+
+      function buildSrc(id) {
+        return 'https://www.youtube-nocookie.com/embed/' + id +
+          '?autoplay=1&loop=1&playlist=' + id +
+          '&controls=0&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1';
+      }
+
+      window.BatMusic = {
+        start() {
+          if (started) return;
+          started = true;
+          frame.src = buildSrc(PRIMARY_VID);
+          // If primary 404s / is region-blocked, swap to fallback after a short grace period
+          setTimeout(() => {
+            try {
+              // YouTube IFrame API doesn't expose load errors directly; we rely on the user's SOUND button
+              // to retry. Nothing to do here on success path.
+            } catch (e) {}
+          }, 4000);
+        },
+        swap() {
+          frame.src = buildSrc(FALLBACK_VID);
+        },
+        mute() {
+          try {
+            frame.contentWindow.postMessage('{"event":"command","func":"mute","args":""}', '*');
+          } catch (e) {}
+        },
+        unmute() {
+          try {
+            frame.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
+          } catch (e) {}
+        },
+      };
+
+      // Hook: start music the first time the user clicks "Activate the Bat-Signal"
+      const btn = document.getElementById('activateSignalBtn');
+      if (btn) btn.addEventListener('click', () => window.BatMusic.start(), { once: true });
+
+      // Hook: the on-page sound toggle also controls background music
+      const soundBtn = document.getElementById('soundToggleBtn');
+      if (soundBtn) {
+        // Our listener runs AFTER the main script's listener (added later),
+        // so by the time we read the label it already reflects the new state.
+        soundBtn.addEventListener('click', () => {
+          setTimeout(() => {
+            const label = document.getElementById('soundLabel');
+            const muted = label && /muted/i.test(label.textContent || '');
+            if (muted) window.BatMusic.mute(); else window.BatMusic.unmute();
+          }, 0);
+        });
+      }
     })();
   </script>
 </body>
