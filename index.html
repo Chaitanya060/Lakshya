@@ -221,8 +221,17 @@
     /* Fix: let finger drag the Bat-Signal across the photo without the page scrolling */
     #binaryCanvas { touch-action: none; -webkit-user-select: none; user-select: none; }
 
-    /* Hidden background-music host */
-    #bgMusicHost { position: fixed; left: -9999px; top: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    /* Non-intrusive background-music host (kept in-viewport at near-zero opacity so browsers allow autoplay) */
+    #bgMusicHost { position: fixed; bottom: 0; right: 0; width: 200px; height: 113px; opacity: 0.001; pointer-events: none; z-index: -1; overflow: hidden; }
+
+    /* Keep the floating SOUND pill from covering bottom content */
+    body { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+
+    /* Don't truncate titles — let them wrap on mobile */
+    #activePhotoTitle, #lightboxTitle { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+
+    /* Fireworks / celebration particles should sit BEHIND content, never over text */
+    canvas#fireworksCanvas, canvas[id*="particle" i], canvas[id*="firework" i] { z-index: 1 !important; pointer-events: none; }
   </style>
 </head>
 
@@ -455,10 +464,10 @@
             <button
               type="button"
               id="autoPlayBtn"
-              class="btn-bat-pill active-pill min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full font-mono text-[11px] sm:text-xs font-semibold cursor-pointer"
+              class="btn-bat-pill min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full font-mono text-[11px] sm:text-xs font-semibold cursor-pointer"
             >
-              <span id="autoPlayDot" class="w-2 h-2 rounded-full bg-goldBright animate-pulse"></span>
-              <span id="autoPlayLabel">Auto-Play: ON</span>
+              <span id="autoPlayDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+              <span id="autoPlayLabel">Auto-Play: OFF</span>
             </button>
 
             <button
@@ -550,7 +559,7 @@
           <div class="relative rounded-2xl bg-obsidian/70 border border-batBorder/80 p-4 sm:p-6 min-h-[170px]">
             <p
               id="wishBodyDisplay"
-              class="font-mono text-xs sm:text-sm md:text-[15px] leading-relaxed text-slate-200 whitespace-pre-line"
+              class="font-sans text-[15px] sm:text-base md:text-[17px] leading-[1.75] text-slate-200 whitespace-pre-line"
             ></p>
             <span id="letterCursor" class="inline-block w-2 h-4 bg-goldBright align-middle ml-0.5 cursor-blink"></span>
           </div>
@@ -606,7 +615,7 @@
               <p class="font-mono text-[10px] sm:text-xs tracking-[0.22em] text-amberWarm uppercase">
                 WAYNE ARCHIVE // CLEARANCE LEVEL 10
               </p>
-              <h2 class="font-display text-sm sm:text-lg font-bold tracking-wider text-goldBright truncate">
+              <h2 class="font-display text-sm sm:text-lg font-bold tracking-wider text-goldBright break-words">
                 CLASSIFIED // ONLY FOR LAKSHYA
               </h2>
             </div>
@@ -801,7 +810,7 @@
       const WISH_BODY =
         "Not every hero wears a cape — some just show up every single day as the kind of brother who makes life stronger, funnier, and infinitely better.\n\n" +
         "From childhood beach days and midnight waves to every birthday cake we've celebrated together, watching you grow into the unstoppable person you are today is my favorite story.\n\n" +
-        "In a city of millions and a universe of 0s and 1s, you are the hero we need and the hero we deserve. May 2026 bring you fearless victories, sharp focus, and endless happiness.\n\n" +
+        "In a city of millions and a universe of 0s and 1s, you are the hero we need and the hero we deserve. May the year ahead bring you fearless victories, sharp focus, and endless happiness.\n\n" +
         "Own the night, stay built different, and happy birthday, Dark Knight.";
 
       const SECRET_MESSAGE =
@@ -1030,7 +1039,7 @@
         isTabHidden: document.hidden,
         activePhotoIndex: 0,
         showingOriginal: false,
-        autoPlayEnabled: true,
+        autoPlayEnabled: false,
         autoPlayTimer: null,
         midnightTriggered: false,
 
@@ -2320,58 +2329,131 @@
   </script>
 
   <!-- Background Music: "A Bat in the Rafters, Pt. 2" — Michael Giacchino (The Batman OST).
-       Hidden YouTube IFrame. Starts on the "Activate Bat-Signal" click (user gesture → autoplay OK).
-       Falls back to the extended version if the primary video is unavailable. -->
+       Preloaded via YouTube IFrame Player API so playVideo() runs synchronously on the
+       "Activate the Bat-Signal" click (user gesture). Automatically falls back if blocked. -->
   <div id="bgMusicHost" aria-hidden="true">
-    <iframe
-      id="bgMusicFrame"
-      width="200" height="113"
-      src=""
-      title="A Bat in the Rafters, Pt. 2"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      referrerpolicy="strict-origin-when-cross-origin"
-    ></iframe>
+    <div id="bgMusicPlayer"></div>
   </div>
   <script>
     (function () {
-      const PRIMARY_VID = 'SfmGsdldhDY';   // The Batman OST — A Bat in the Rafters, Pt. 2
-      const FALLBACK_VID = 'E9CY3tPoBBM';  // Backup upload if primary is region-blocked
-      const frame = document.getElementById('bgMusicFrame');
-      let started = false;
+      const VIDEO_IDS = [
+        'MXWDCKTaApI', // Official Topic: A Bat in the Rafters, Pt. 2 — Michael Giacchino
+        'SfmGsdldhDY', // Fallback 1: The Batman OST upload
+        'E9CY3tPoBBM'  // Fallback 2: Backup upload
+      ];
+      let vidIndex = 0;
+      let player = null;
+      let playerReady = false;
+      let shouldPlay = false;
+      let isPlaying = false;
+      let isMuted = false;
 
-      function buildSrc(id) {
-        return 'https://www.youtube-nocookie.com/embed/' + id +
-          '?autoplay=1&loop=1&playlist=' + id +
-          '&controls=0&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1';
+      function tryStartPlayback() {
+        if (!player || !playerReady || !shouldPlay) return;
+        try {
+          if (isMuted) {
+            player.mute();
+          } else {
+            player.unMute();
+            player.setVolume(65);
+          }
+          player.playVideo();
+        } catch (e) {}
       }
+
+      // If autoplay was blocked because player wasn't ready at click time,
+      // resume on the very next user interaction.
+      function onFallbackGesture() {
+        if (shouldPlay && !isPlaying && !isMuted) {
+          tryStartPlayback();
+        }
+        if (isPlaying) {
+          document.removeEventListener('pointerdown', onFallbackGesture);
+          document.removeEventListener('keydown', onFallbackGesture);
+        }
+      }
+      document.addEventListener('pointerdown', onFallbackGesture, { passive: true });
+      document.addEventListener('keydown', onFallbackGesture, { passive: true });
+
+      window.onYouTubeIframeAPIReady = function () {
+        const playerVars = {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          iv_load_policy: 3,
+          loop: 1,
+          modestbranding: 1,
+          playlist: VIDEO_IDS[vidIndex],
+          playsinline: 1,
+          rel: 0
+        };
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          playerVars.origin = window.location.origin;
+        }
+
+        player = new YT.Player('bgMusicPlayer', {
+          width: '200',
+          height: '113',
+          videoId: VIDEO_IDS[vidIndex],
+          playerVars: playerVars,
+          events: {
+            onReady: function () {
+              playerReady = true;
+              if (shouldPlay) tryStartPlayback();
+            },
+            onStateChange: function (event) {
+              if (event.data === YT.PlayerState.PLAYING) {
+                isPlaying = true;
+              } else if (event.data === YT.PlayerState.ENDED) {
+                isPlaying = false;
+                if (shouldPlay && !isMuted) {
+                  try { player.playVideo(); } catch (e) {}
+                }
+              } else if (event.data === YT.PlayerState.PAUSED) {
+                isPlaying = false;
+              }
+            },
+            onError: function () {
+              if (vidIndex < VIDEO_IDS.length - 1) {
+                vidIndex++;
+                try {
+                  player.loadVideoById({ videoId: VIDEO_IDS[vidIndex] });
+                  if (shouldPlay && !isMuted) player.playVideo();
+                } catch (e) {}
+              }
+            }
+          }
+        });
+      };
+
+      // Load YouTube IFrame API immediately so player is ready before user clicks Activate
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
 
       window.BatMusic = {
         start() {
-          if (started) return;
-          started = true;
-          frame.src = buildSrc(PRIMARY_VID);
-          // If primary 404s / is region-blocked, swap to fallback after a short grace period
-          setTimeout(() => {
-            try {
-              // YouTube IFrame API doesn't expose load errors directly; we rely on the user's SOUND button
-              // to retry. Nothing to do here on success path.
-            } catch (e) {}
-          }, 4000);
-        },
-        swap() {
-          frame.src = buildSrc(FALLBACK_VID);
+          shouldPlay = true;
+          tryStartPlayback();
         },
         mute() {
-          try {
-            frame.contentWindow.postMessage('{"event":"command","func":"mute","args":""}', '*');
-          } catch (e) {}
+          isMuted = true;
+          if (player && playerReady) {
+            try { player.mute(); } catch (e) {}
+          }
         },
         unmute() {
-          try {
-            frame.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
-          } catch (e) {}
-        },
+          isMuted = false;
+          shouldPlay = true;
+          if (player && playerReady) {
+            try {
+              player.unMute();
+              player.setVolume(65);
+              if (!isPlaying) player.playVideo();
+            } catch (e) {}
+          }
+        }
       };
 
       // Hook: start music the first time the user clicks "Activate the Bat-Signal"
@@ -2381,8 +2463,6 @@
       // Hook: the on-page sound toggle also controls background music
       const soundBtn = document.getElementById('soundToggleBtn');
       if (soundBtn) {
-        // Our listener runs AFTER the main script's listener (added later),
-        // so by the time we read the label it already reflects the new state.
         soundBtn.addEventListener('click', () => {
           setTimeout(() => {
             const label = document.getElementById('soundLabel');
